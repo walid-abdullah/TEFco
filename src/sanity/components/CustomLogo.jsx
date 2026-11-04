@@ -10,3 +10,8 @@ export const CustomLogo = () => {
     </div>
   )
 }
+
+// Shown on the Studio login screen and workspace menu.
+export const StudioIcon = () => (
+  <img src="/Logo/the-editly-foundry-co-mark-tile.svg" alt="" width="100%" height="100%" style={{ display: 'block' }} />
+)
