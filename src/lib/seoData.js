@@ -21,7 +21,7 @@ export const GLOBAL_META = {
   siteTitle: 'The Editly Foundry Co. | Global Video Production & Editing Agency (US • Europe • Global)',
   siteDescription:
     'The Editly Foundry Co. is a premier global video editing agency serving high-growth brands and top creators across the United States, Europe, North America, and worldwide. 48-hour turnarounds, dedicated editor pods, and conversion-engineered video post-production.',
-  ogImage: '/Logo/the-editly-foundry-co-social-share.png'
+  ogImage: '/Logo/editly-social-share-v2.png'
 };
 
 export const PRIORITY_PAGES = [
