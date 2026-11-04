@@ -166,8 +166,8 @@ export async function POST(request) {
               <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
                 
                 <!-- Header Brand Bar -->
-                <div style="background: #0B0B14; padding: 28px; text-align: center;">
-                  <img src="${SITE_URL}/Logo/the-editly-foundry-co-horizontal-white.png" alt="The Editly Foundry Co." width="220" style="display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto; color: #ffffff; font-size: 20px; font-weight: 700;" />
+                <div style="background: #0B0B12; padding: 28px; text-align: center;">
+                  <img src="${SITE_URL}/Logo/the-editly-foundry-co-horizontal-color-on-dark.png" alt="The Editly Foundry Co." width="220" style="display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto; color: #ffffff; font-size: 20px; font-weight: 700;" />
                   <div style="font-size: 11px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px;">
                     High-Retention Video Post-Production
                   </div>

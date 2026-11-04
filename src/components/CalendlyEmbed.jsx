@@ -29,7 +29,7 @@ export default function CalendlyEmbed({ note = "", name = "", email = "", title 
     embed_type: "Inline",
     hide_gdpr_banner: "1",
     background_color: "ffffff",
-    text_color: "0b0b14",
+    text_color: "0b0b12",
     primary_color: "5b2eff",
   });
   if (note) params.set("a1", note);

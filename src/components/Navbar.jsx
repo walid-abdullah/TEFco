@@ -79,8 +79,8 @@ export default function Navbar() {
     <header className={`sg-nav${isOnDark ? ' is-on-dark' : ''}`} id="navbar">
       <div className="sg-nav-bar" ref={barRef}>
         <Link href="/" className="sg-brand" onClick={closeMenus} aria-label="The Editly Foundry Co. home">
-          <BrandLogo alt="" className="sg-brand-light" />
-          <BrandLogo alt="" variant="color-on-dark" className="sg-brand-dark" />
+          <BrandLogo layout="wordmark" alt="" className="sg-brand-light" />
+          <BrandLogo layout="wordmark" alt="" variant="color-on-dark" className="sg-brand-dark" />
         </Link>
 
         <nav className="sg-nav-links" aria-label="Main">

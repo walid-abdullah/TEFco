@@ -1,22 +1,20 @@
-// The supplied logo files. Pick by background:
-// color-on-white on white, color-on-dark on black, color-on-violet on the brand colour.
-export default function BrandLogo({ variant = "color-on-white", alt = "The Editly Foundry Co.", className }) {
+// The supplied logo files. Layout by size: wordmark below 180px wide, full name from there up.
+// Variant by background: color-on-white, color-on-dark, color-on-violet.
+const LAYOUTS = {
+  full: { file: "the-editly-foundry-co-horizontal", width: 1107, height: 381 },
+  wordmark: { file: "editly-wordmark-horizontal", width: 1012, height: 206 },
+};
+
+export default function BrandLogo({ layout = "full", variant = "color-on-white", alt = "The Editly Foundry Co.", className }) {
+  const { file, width, height } = LAYOUTS[layout];
+
   return (
     <img
-      src={`/Logo/the-editly-foundry-co-horizontal-${variant}.svg`}
+      src={`/Logo/${file}-${variant}.svg`}
       alt={alt}
-      width="1019"
-      height="381"
+      width={width}
+      height={height}
       className={className}
     />
-  );
-}
-
-// The D with the play shape, taken from the logo. Takes its colour from the surrounding text.
-export function BrandMark() {
-  return (
-    <svg viewBox="21.06 18 18.8 20" fill="currentColor" aria-hidden="true">
-      <path fillRule="evenodd" d="M21.06 18H29.86A10 10 0 0 1 29.86 38H21.06ZM26.23 22.6V33.4L35.47 28Z" />
-    </svg>
   );
 }

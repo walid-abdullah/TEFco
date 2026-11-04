@@ -160,18 +160,18 @@ function LogoFooter() {
       <div className="sg-footer-main">
         <FullFooter />
         <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-          <filter id="sg-streak" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="46 1.5" /></filter>
+          <filter id="sg-streak" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="64 3" /></filter>
         </svg>
         <div className="sg-wordmark" aria-hidden="true">
-          <BrandLogo variant="white" alt="" />
-          <BrandLogo variant="white" alt="" className="sg-wordmark-streak" />
+          <BrandLogo variant="color-on-dark" alt="" />
+          <BrandLogo variant="color-on-dark" alt="" className="sg-wordmark-streak" />
         </div>
       </div>
     </>
   );
 }
 
-// Pricing and calculator: a beam of light landing on the logo's D.
+// Pricing and calculator: a beam of light landing on the logo's E.
 function BeamFooter({ copy }) {
   return (
     <>

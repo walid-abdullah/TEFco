@@ -23,7 +23,7 @@ export default function CompareSection() {
             <tr>
               <td />
               {columns.slice(0, -1).map((column) => <th scope="col" key={column}>{column}</th>)}
-              <th scope="col"><BrandLogo variant="color-on-violet" className="sg-compare-logo" /></th>
+              <th scope="col"><BrandLogo layout="wordmark" variant="color-on-violet" className="sg-compare-logo" /></th>
             </tr>
           </thead>
           <tbody>

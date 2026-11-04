@@ -8,23 +8,33 @@ export const metadata = {
 
 export default function BrandAssetsPage() {
   const brandColors = [
-    { name: 'Iris (main brand colour)', hex: '#5B2EFF' },
-    { name: 'Deep Iris', hex: '#2C12B8' },
-    { name: 'Light Iris (mark on black)', hex: '#BFAFFF' },
-    { name: 'Ink', hex: '#0B0B14' },
+    { name: 'Violet (primary)', hex: '#5B2EFF' },
+    { name: 'Ink (letters and dark backgrounds)', hex: '#0B0B12' },
+    { name: 'Lilac (accent on dark and violet)', hex: '#BFAFFF' },
+    { name: 'Deep Violet', hex: '#2C12B8' },
     { name: 'White', hex: '#FFFFFF' }
   ];
 
   const logoFiles = [
-    { label: 'Colour, for white backgrounds', file: 'the-editly-foundry-co-horizontal-color-on-white.svg', tone: 'white' },
-    { label: 'Gradient, for large uses on white', file: 'the-editly-foundry-co-horizontal-gradient-on-white.svg', tone: 'white' },
-    { label: 'Colour, for black backgrounds', file: 'the-editly-foundry-co-horizontal-color-on-dark.svg', tone: 'ink' },
-    { label: 'For the brand colour', file: 'the-editly-foundry-co-horizontal-color-on-violet.svg', tone: 'iris' },
-    { label: 'One colour, black', file: 'the-editly-foundry-co-horizontal-black.svg', tone: 'white' },
-    { label: 'One colour, white', file: 'the-editly-foundry-co-horizontal-white.svg', tone: 'ink' },
-    { label: 'Profile picture and app icon', file: 'the-editly-foundry-co-profile-picture.png', tone: 'white', square: true },
-    { label: 'Mark only, violet', file: 'the-editly-foundry-co-mark-violet.svg', tone: 'white', square: true },
-    { label: 'Mark only, white', file: 'the-editly-foundry-co-mark-white.svg', tone: 'iris', square: true }
+    { label: 'Full name, on white', file: 'the-editly-foundry-co-horizontal-color-on-white.svg', tone: 'white' },
+    { label: 'Full name, on dark', file: 'the-editly-foundry-co-horizontal-color-on-dark.svg', tone: 'ink' },
+    { label: 'Full name, on violet', file: 'the-editly-foundry-co-horizontal-color-on-violet.svg', tone: 'iris' },
+    { label: 'Full name, on deep violet', file: 'the-editly-foundry-co-horizontal-color-on-deep-violet.svg', tone: 'deep' },
+    { label: 'Full name, on lilac', file: 'the-editly-foundry-co-horizontal-color-on-lilac.svg', tone: 'lilac' },
+    { label: 'Full name, gradient (large uses only)', file: 'the-editly-foundry-co-horizontal-gradient-on-white.svg', tone: 'white' },
+    { label: 'Full name, one colour black', file: 'the-editly-foundry-co-horizontal-black.svg', tone: 'white' },
+    { label: 'Full name, one colour white', file: 'the-editly-foundry-co-horizontal-white.svg', tone: 'ink' },
+    { label: 'Wordmark, on white', file: 'editly-wordmark-horizontal-color-on-white.svg', tone: 'white' },
+    { label: 'Wordmark, on dark', file: 'editly-wordmark-horizontal-color-on-dark.svg', tone: 'ink' },
+    { label: 'Wordmark, on violet', file: 'editly-wordmark-horizontal-color-on-violet.svg', tone: 'iris' },
+    { label: 'Icon tile, violet', file: 'editly-icon-tile-violet.svg', tone: 'white', square: true },
+    { label: 'Icon tile, black', file: 'editly-icon-tile-black.svg', tone: 'white', square: true },
+    { label: 'Icon tile, lilac', file: 'editly-icon-tile-lilac.svg', tone: 'ink', square: true },
+    { label: 'Icon tile, white', file: 'editly-icon-tile-white.svg', tone: 'iris', square: true },
+    { label: 'E only, on white', file: 'editly-icon-e-color-on-white.svg', tone: 'white', square: true },
+    { label: 'E only, on dark', file: 'editly-icon-e-color-on-dark.svg', tone: 'ink', square: true },
+    { label: 'E only, white (video watermark)', file: 'editly-icon-e-white.svg', tone: 'deep', square: true },
+    { label: 'Profile picture', file: 'editly-profile-violet-1080.png', tone: 'white', square: true }
   ];
 
   return (
@@ -73,7 +83,7 @@ export default function BrandAssetsPage() {
 
             {/* Logo Preview Box */}
             <div className="sg-logo-preview">
-              <img src="/Logo/the-editly-foundry-co-horizontal-color-on-violet.svg" alt="The Editly Foundry Co. logo" width="1019" height="381" />
+              <img src="/Logo/the-editly-foundry-co-horizontal-color-on-violet.svg" alt="The Editly Foundry Co. logo" width="1107" height="381" />
             </div>
           </div>
         </div>
