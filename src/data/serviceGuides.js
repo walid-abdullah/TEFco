@@ -24,7 +24,7 @@ export const serviceGuides = {
       ["Sound people can trust", ["Listeners forgive a simple set-up, but they rarely forgive bad audio. We clean up each voice, reduce background noise and balance the mix so every speaker is easy to hear on headphones or in a car."]],
       ["An episode that keeps working", ["One conversation can do far more than sit in a feed. Alongside the full edit, we can add chapters and title cards, then pull the best moments into short clips for Reels, Shorts and TikTok, so each episode brings new people to the show.", "If you publish every week, a monthly package keeps this running without a new brief each time."]],
       ["Working together", ["Upload your files to a shared folder and review the cut with notes on the exact frame. Your first cut arrives within 24–48 hours. We work with shows across North America, the UK and Europe, and everything runs in tools you probably already use."]],
-      ["What it costs", ["A full episode edit costs $200. An episode with 5–7 reels costs $250, which is what most shows choose. If you publish often, our monthly packages start at $999 for two podcast episodes with short-form videos included, and you can pause or cancel anytime."]],
+      ["What it costs", ["A full episode edit costs $200. An episode with 5–7 reels costs $250. If you publish often, our monthly packages start at $999 for two podcast episodes with short-form videos included, and you can pause or cancel anytime."]],
       ["What to send us", ["Send the raw camera files and a separate audio track for each speaker if you have them, plus your intro, outro and any brand assets. Tell us where the episode will be published and share an example of a show whose style you like."]],
     ],
     faqs: [
