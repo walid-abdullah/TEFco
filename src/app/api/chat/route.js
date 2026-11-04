@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
-import { CHAT_SYSTEM_PROMPT } from "@/lib/chatKnowledge";
+import { buildChatPrompt } from "@/lib/chatKnowledge";
+import { getContent } from "@/lib/content";
 import { clip, isEmail } from "@/lib/requestSafety";
 import { POST as sendLead } from "../contact/route";
 
@@ -133,11 +134,14 @@ async function startStream(client, request) {
 }
 
 async function runConversation(client, contents, ip, send) {
+  const [prices, site] = await Promise.all([getContent("pricesContent"), getContent("siteContent")]);
+  const systemInstruction = buildChatPrompt(prices, site.contact);
+
   for (let round = 0; round <= MAX_TOOL_ROUNDS; round += 1) {
     const stream = await startStream(client, {
       contents,
       config: {
-        systemInstruction: CHAT_SYSTEM_PROMPT,
+        systemInstruction,
         maxOutputTokens: 2048,
         // No tools on the last round, so a turn always ends with an answer.
         ...(round === MAX_TOOL_ROUNDS ? {} : { tools: TOOLS }),

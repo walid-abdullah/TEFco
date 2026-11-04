@@ -1,11 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PortableText } from '@portabletext/react';
+import { getContent } from '@/lib/content';
 import { fetchBlogs } from '@/sanity/articles';
 import { pageMeta } from '@/lib/pageMeta';
-
-export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -16,8 +14,8 @@ export async function generateMetadata({ params }) {
   }
 
   return pageMeta({
-    title: article.seoTitle || article.title,
-    description: article.seoDescription || article.excerpt,
+    title: article.googleTitle || article.title,
+    description: article.googleDescription || article.excerpt,
     path: `/blogs/${slug}`,
     image: article.thumbnail,
   });
@@ -25,7 +23,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const articles = await fetchBlogs();
+  const [articles, { labels }] = await Promise.all([fetchBlogs(), getContent('pageBlog')]);
   const article = articles.find((a) => a.slug === slug);
 
   if (!article) {
@@ -56,7 +54,7 @@ export default async function BlogDetailPage({ params }) {
             }}
           >
             <i className="fa-solid fa-arrow-left"></i>
-            <span>Back to All Articles</span>
+            <span>{labels.backLink}</span>
           </Link>
         </div>
 
@@ -141,15 +139,13 @@ export default async function BlogDetailPage({ params }) {
             {article.excerpt}
           </p>
 
-          {article.body ? <div className="sg-legal-doc"><PortableText value={article.body} /></div> : (
-          <div style={{ display: 'grid', gap: '24px' }}>
+                    <div style={{ display: 'grid', gap: '24px' }}>
             {article.content.map((paragraph, pIdx) => (
               <p key={pIdx} style={{ margin: 0, color: 'var(--text-secondary)' }}>
                 {paragraph}
               </p>
             ))}
           </div>
-          )}
 
           {/* CTA Box inside Article */}
           <div style={{
@@ -161,13 +157,13 @@ export default async function BlogDetailPage({ params }) {
             textAlign: 'center'
           }}>
             <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '10px', color: '#FFFFFF' }}>
-              Want Viral Retention for Your Brand?
+              {labels.ctaTitle}
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '550px', margin: '0 auto 20px' }}>
               Partner with our dedicated video editing pods. Guaranteed 24–48 hour turnarounds, custom Frame.io workflows, and measurable audience ROI.
             </p>
             <Link href="/book-a-call" className="btn btn-primary" style={{ padding: '12px 28px', borderRadius: '12px', fontWeight: '800' }}>
-              Book a 15-Min Growth Audit →
+              {labels.ctaButton}
             </Link>
           </div>
         </div>

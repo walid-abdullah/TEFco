@@ -5,14 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import BrandLogo from './BrandLogo';
 
-const serviceItems = [
-  { title: 'Reels & Shorts', slug: 'reels-shorts' },
-  { title: 'Podcasts', slug: 'podcasts' },
-  { title: 'Talking Head', slug: 'talking-head' },
-  { title: 'UGC Ads', slug: 'ugc-ads' },
-  { title: 'Motion Graphics', slug: 'motion-graphics' },
-];
-
 // The bar is glass, so its text and logo follow whatever full-width section sits behind it.
 function isDarkBehind(x, y) {
   const minWidth = window.innerWidth * 0.7;
@@ -27,15 +19,10 @@ function isDarkBehind(x, y) {
   return false;
 }
 
-const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/workflow', label: 'Workflow' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
-
-export default function Navbar() {
+export default function Navbar({ site }) {
+  const { menu, logos } = site;
+  const links = menu.links;
+  const serviceItems = menu.serviceLinks;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isOnDark, setIsOnDark] = useState(true);
@@ -79,8 +66,8 @@ export default function Navbar() {
     <header className={`sg-nav${isOnDark ? ' is-on-dark' : ''}`} id="navbar">
       <div className="sg-nav-bar" ref={barRef}>
         <Link href="/" className="sg-brand" onClick={closeMenus} aria-label="The Editly Foundry Co. home">
-          <BrandLogo alt="" className="sg-brand-light" />
-          <BrandLogo alt="" variant="color-on-dark" className="sg-brand-dark" />
+          <BrandLogo src={logos.lightBackgroundLogo} alt="" className="sg-brand-light" />
+          <BrandLogo src={logos.darkBackgroundLogo} alt="" className="sg-brand-dark" />
         </Link>
 
         <nav className="sg-nav-links" aria-label="Main">
@@ -93,24 +80,24 @@ export default function Navbar() {
             onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsServicesOpen(false); }}
           >
             <Link href="/services" className={linkClass(pathname?.startsWith('/services'))} onClick={closeMenus} aria-haspopup="true" aria-expanded={isServicesOpen}>
-              Services <i className="fa-solid fa-chevron-down" aria-hidden="true" />
+              {menu.servicesLabel} <i className="fa-solid fa-chevron-down" aria-hidden="true" />
             </Link>
             <div className="sg-mega">
               <div className="sg-mega-grid">
                 {serviceItems.map((item) => (
-                  <Link key={item.slug} href={`/services/${item.slug}`} className="sg-mega-item" onClick={closeMenus}>{item.title}</Link>
+                  <Link key={item.link} href={item.link} className="sg-mega-item" onClick={closeMenus}>{item.label}</Link>
                 ))}
-                <Link href="/services" className="sg-mega-all" onClick={closeMenus}>All services <span aria-hidden="true">→</span></Link>
+                <Link href="/services" className="sg-mega-all" onClick={closeMenus}>{menu.allServicesLabel} <span aria-hidden="true">→</span></Link>
               </div>
             </div>
           </div>
           {links.slice(1).map((link) => (
-            <Link key={link.href} href={link.href} className={linkClass(pathname === link.href)}>{link.label}</Link>
+            <Link key={link.link} href={link.link} className={linkClass(pathname === link.link)}>{link.label}</Link>
           ))}
         </nav>
 
         <div className="sg-nav-actions">
-          <Link href="/book-a-call" className="btn btn-primary sg-nav-cta">Book a call</Link>
+          <Link href="/book-a-call" className="btn btn-primary sg-nav-cta">{menu.cta}</Link>
           <button
             type="button"
             className="sg-nav-toggle"
@@ -127,13 +114,13 @@ export default function Navbar() {
         <div className="sg-mobile-menu">
           <nav aria-label="Mobile">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={closeMenus}>{link.label}</Link>
+              <Link key={link.link} href={link.link} onClick={closeMenus}>{link.label}</Link>
             ))}
-            <Link href="/services" onClick={closeMenus}>Services</Link>
+            <Link href="/services" onClick={closeMenus}>{menu.servicesLabel}</Link>
           </nav>
           <div className="sg-mobile-services">
             {serviceItems.map((item) => (
-              <Link key={item.slug} href={`/services/${item.slug}`} onClick={closeMenus}>{item.title}</Link>
+                  <Link key={item.link} href={item.link} onClick={closeMenus}>{item.label}</Link>
             ))}
           </div>
           <Link href="/book-a-call" className="btn btn-primary" onClick={closeMenus}>Book a call</Link>

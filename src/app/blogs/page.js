@@ -1,18 +1,13 @@
 import Link from 'next/link';
 import { fetchBlogs } from '@/sanity/articles';
-import { pageMeta } from "@/lib/pageMeta";
+import { contentMeta, getContent } from "@/lib/content";
 
-export const metadata = pageMeta({
-  title: "Video Editing & Content Strategy Blog | Editly Foundry",
-  description: "Practical guides on short-form retention, podcast repurposing, SaaS motion graphics and color grading, from the team at The Editly Foundry Co.",
-  path: "/blogs",
-});
-
-// New posts from Sanity appear within a minute.
-export const revalidate = 60;
+export function generateMetadata() {
+  return contentMeta("pageBlog", "/blogs");
+}
 
 export default async function BlogsPage() {
-  const articles = await fetchBlogs();
+  const [articles, { hero }] = await Promise.all([fetchBlogs(), getContent("pageBlog")]);
 
   return (
     <div className="blogs-page" style={{ paddingTop: '120px', paddingBottom: '100px', minHeight: '100vh', position: 'relative' }}>
@@ -26,12 +21,12 @@ export default async function BlogsPage() {
         {/* Page Header */}
         <div className="hero-white sg-page-hero">
           <h1 className="section-title" style={{ fontSize: '3.2rem', marginBottom: '16px' }}>
-          <span className="section-subtitle">Video editing insights and playbooks</span>
+          <span className="section-subtitle">{hero.eyebrow}</span>
           
-            Mastering <span className="combination-font">Content & Video ROI</span>
+            {hero.title} <span className="combination-font">{hero.accent}</span>
           </h1>
           <p className="section-description" style={{ color: 'var(--text-secondary)', fontSize: '1.15rem' }}>
-            Data-driven video editing strategies, algorithmic retention hacks, and scaling frameworks for high-growth creators and brands.
+            {hero.text}
           </p>
         </div>
 

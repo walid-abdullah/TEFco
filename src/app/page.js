@@ -12,7 +12,7 @@ import HomepageFoundryHero from "@/components/HomepageFoundryHero";
 import ClientReviewsSection from "@/components/ClientReviewsSection";
 import HomepageMetrics from "@/components/HomepageMetrics";
 import HomepageGSAPOrchestrator from "@/components/HomepageGSAPOrchestrator";
-import { pageMeta } from "@/lib/pageMeta";
+import { contentMeta, getContent } from "@/lib/content";
 
 // Changes made in Sanity appear within a minute.
 export const revalidate = 60;
@@ -26,16 +26,15 @@ const HOME_QUERY = `{
   "reviews": *[_type == "testimonial"] | order(_createdAt desc){ _id, clientName, clientRole, clientImage, isVideo, videoUrl, videoThumbnail, review, rating }
 }`;
 
-export const metadata = pageMeta({
-  title: "Video Editing Agency for Brands & Creators | Editly Foundry",
-  description: "Video editing agency for brands and founders in North America, the UK, Europe and South America. Reels, podcasts, UGC ads and motion graphics.",
-  path: "/",
-});
+export function generateMetadata() {
+  return contentMeta("pageHome", "/");
+}
 
 const CATEGORY_LABELS = { reels: "Reels & Shorts", saas: "Motion Graphics", podcast: "Podcast", "talking-head": "Talking Head", promo: "Paid Creative" };
 const formatLabel = (category) => CATEGORY_LABELS[category] || category || "Selected work";
 
 export default async function Home() {
+  const [page, prices] = await Promise.all([getContent("pageHome"), getContent("pricesContent")]);
   let content = {};
   try {
     content = await client.fetch(HOME_QUERY);
@@ -65,13 +64,6 @@ export default async function Home() {
   // Real videos come first. Samples fill any empty places until there are three.
   const work = [...(portfolioData || []), ...sampleWork].slice(0, 3);
 
-  const services = [
-    { number: "01", title: "Reels & Shorts", text: "Retention-led cuts for the feed, built around the first three seconds.", href: "/services/reels-shorts", tone: "1", tags: ["Hooks", "Kinetic captions", "9:16"], image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" },
-    { number: "02", title: "Podcasts", text: "Long-form conversations with a pulse, and clips from every episode.", href: "/services/podcasts", tone: "2", tags: ["Multi-cam", "Audio cleanup", "Clip system"], image: "https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&w=1200&q=85" },
-    { number: "03", title: "Talking Head", text: "Authority films that feel immediate, for founders and educators.", href: "/services/talking-head", tone: "3", tags: ["Story structure", "B-roll", "Color finishing"], image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85" },
-    { number: "04", title: "UGC Ads", text: "Performance creative with a human hook, ready to test and scale.", href: "/services/ugc-ads", tone: "4", tags: ["Hook variations", "A/B versions", "Paid social"], image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=85" },
-    { number: "05", title: "Motion Graphics", text: "Ideas and products made obvious, from explainers to launch films.", href: "/services/motion-graphics", tone: "5", tags: ["Explainers", "UI motion", "Launch films"], image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85" },
-  ];
 
   const toImage = (item) => {
     const source = item.thumbnail || item.image;
@@ -82,33 +74,33 @@ export default async function Home() {
   return (
     <HomepageGSAPOrchestrator>
       <main className="home-foundry-page">
-        <HomepageFoundryHero videoUrl={heroVideoUrl} posterUrl={heroPosterUrl} logos={logos} />
+        <HomepageFoundryHero videoUrl={heroVideoUrl} posterUrl={heroPosterUrl} logos={logos} content={page.hero} />
 
         <section className="sg-section sg-signal reveal-on-scroll">
           <div className="container">
             <div className="sg-signal-head">
               <div>
-                <span className="section-subtitle">Why teams hire us</span>
-                <h2>You keep creating.<br /><span className="combination-font">We handle the edit.</span></h2>
+                <span className="section-subtitle">{page.whyUs.eyebrow}</span>
+                <h2>{page.whyUs.title}<br /><span className="combination-font">{page.whyUs.accent}</span></h2>
               </div>
               <div className="home-foundry-proof-grid">
-                <div><strong>01</strong><span>Edits built to hold attention</span></div>
-                <div><strong>02</strong><span>One team that learns your style</span></div>
-                <div><strong>03</strong><span>Videos delivered on schedule</span></div>
+                {page.whyUs.points.map((point, index) => (
+                  <div key={point}><strong>{String(index + 1).padStart(2, "0")}</strong><span>{point}</span></div>
+                ))}
               </div>
             </div>
-            <HomepageMetrics />
+            <HomepageMetrics metrics={page.whyUs.numbers} />
           </div>
         </section>
 
-        <AudienceSection />
+        <AudienceSection content={page.audience} />
 
         <div className="sg-group sg-group-ink on-ink sg-band-reveal">
         <section className="sg-section sg-work">
           <div className="container">
             <div className="home-foundry-section-head reveal-on-scroll">
-              <div><span className="section-subtitle">Our work</span><h2>Videos made to be <span className="combination-font">watched.</span></h2></div>
-              <Link href="/work" className="sg-link">Explore all work <span aria-hidden="true">→</span></Link>
+              <div><span className="section-subtitle">{page.work.eyebrow}</span><h2>{page.work.title} <span className="combination-font">{page.work.accent}</span></h2></div>
+              <Link href="/work" className="sg-link">{page.work.cta} <span aria-hidden="true">→</span></Link>
             </div>
             <div className="sg-work-grid">
               {work.slice(0, 3).map((item) => {
@@ -127,18 +119,18 @@ export default async function Home() {
         <section className="sg-section sg-services">
           <div className="container">
             <div className="home-foundry-section-head reveal-on-scroll">
-              <div><span className="section-subtitle">What we edit</span><h2>One team.<br /><span className="combination-font">Every video format.</span></h2></div>
-              <Link href="/services" className="sg-link">See services <span aria-hidden="true">→</span></Link>
+              <div><span className="section-subtitle">{page.services.eyebrow}</span><h2>{page.services.title}<br /><span className="combination-font">{page.services.accent}</span></h2></div>
+              <Link href="/services" className="sg-link">{page.services.cta} <span aria-hidden="true">→</span></Link>
             </div>
             <div className="sg-stack">
-              {services.map((service, index) => (
-                <Link href={service.href} className={`sg-stack-card tone-${service.tone}`} key={service.number} style={{ "--stack-index": index }}>
+              {page.services.cards.map((service, index) => (
+                <Link href={service.link} className={`sg-stack-card tone-${(index % 5) + 1}`} key={service.title} style={{ "--stack-index": index }}>
                   <div className="sg-stack-copy">
-                    <span className="sg-stack-number">{service.number}</span>
+                    <span className="sg-stack-number">{String(index + 1).padStart(2, "0")}</span>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
                     <div className="sg-stack-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <b>Explore {service.title} <span aria-hidden="true">→</span></b>
+                    <b>{page.services.exploreLabel} {service.title} <span aria-hidden="true">→</span></b>
                   </div>
                   <div className="sg-stack-media" style={{ backgroundImage: `url(${service.image})` }} />
                 </Link>
@@ -149,17 +141,17 @@ export default async function Home() {
 
         </div>
 
-        <HowItWorks />
-        <CompareSection />
+        <HowItWorks content={page.howItWorks} />
+        <CompareSection content={page.comparison} plans={prices.monthlyPackages} />
 
         <div className="sg-group sg-group-iris on-iris sg-band-reveal">
-          <ClientReviewsSection reviews={testimonialData} />
-          <PricingPreview />
+          <ClientReviewsSection reviews={testimonialData} content={page.reviews} />
+          <PricingPreview content={page.pricing} plans={prices.monthlyPackages} />
         </div>
 
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} content={page.faq} />
 
-        <section className="sg-section sg-contact"><div className="container"><DesignMonksContact /></div></section>
+        <section className="sg-section sg-contact"><div className="container"><DesignMonksContact content={page.contactForm} /></div></section>
       </main>
     </HomepageGSAPOrchestrator>
   );

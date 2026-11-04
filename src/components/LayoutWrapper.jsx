@@ -12,7 +12,7 @@ import SmoothScrollProvider from "./SmoothScrollProvider";
 import SignalMotion from "./SignalMotion";
 import { ThemeProvider } from "@/context/ThemeContext";
 
-export default function LayoutWrapper({ children, settings }) {
+export default function LayoutWrapper({ children, site }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
@@ -27,11 +27,11 @@ export default function LayoutWrapper({ children, settings }) {
         <div className="sg-site" style={{ position: 'relative', minHeight: '100vh', width: '100%', overflowX: 'clip' }}>
           <GlobalGSAPTransition />
           <SignalMotion />
-          <Navbar menu={settings?.headerMenu} />
+          <Navbar site={site} />
           <main style={{ position: 'relative', zIndex: 1 }}>{children}</main>
-          <Footer menu={settings?.footerMenu} />
+          <Footer site={site} />
           <RaycastCommandPalette />
-          <FloatingDock />
+          <FloatingDock content={site.bottomBar} />
           <ChatWidget />
           <VideoModal />
         </div>

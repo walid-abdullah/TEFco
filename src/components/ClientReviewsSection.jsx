@@ -28,7 +28,7 @@ function isDirectVideo(url = "") {
   return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
 }
 
-export default function ClientReviewsSection({ reviews = [] }) {
+export default function ClientReviewsSection({ reviews = [], content }) {
   const sectionRef = useRef(null);
   const items = reviews;
   const seenVideos = new Set();
@@ -65,15 +65,15 @@ export default function ClientReviewsSection({ reviews = [] }) {
       <div className="container">
         <div className="home-foundry-section-head reveal-on-scroll">
           <div>
-            <span className="section-subtitle">Client reviews</span>
-            <h2>What clients say<br /><span className="combination-font">about working with us.</span></h2>
+            <span className="section-subtitle">{content.eyebrow}</span>
+            <h2>{content.title}<br /><span className="combination-font">{content.accent}</span></h2>
           </div>
         </div>
 
         <div className="home-foundry-proof-capsule reveal-on-scroll">
-          <div><strong>★ 4.9/5</strong><span>Verified client rating on Trustpilot</span></div>
+          <div><strong>{content.ratingTitle}</strong><span>{content.ratingText}</span></div>
           <i aria-hidden="true" />
-          <div><strong>Top Video Agency</strong><span>Clutch / US + EU</span></div>
+          <div><strong>{content.badgeTitle}</strong><span>{content.badgeText}</span></div>
         </div>
 
         <div className="home-foundry-review-rail">

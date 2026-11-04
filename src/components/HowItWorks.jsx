@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { homeDefaults } from "@/content/home";
 
-const steps = [
-  { title: "Send your footage", text: "Upload everything to one shared folder. That is the only setup." },
-  { title: "We edit it", text: "Your dedicated team delivers the first cut within 24–48 hours." },
-  { title: "You review it", text: "Comment right on the video. Revisions are unlimited." },
-  { title: "You post it", text: "Get final files ready for every platform you publish on." },
-];
-
-export default function HowItWorks() {
+export default function HowItWorks({ content = homeDefaults.howItWorks }) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -26,10 +20,10 @@ export default function HowItWorks() {
   return (
     <section ref={sectionRef} className="sg-section sg-how">
       <div className="container">
-        <span className="section-subtitle">How it works</span>
-        <h2>Send raw footage.<br /><span className="combination-font">Get videos ready to post.</span></h2>
+        <span className="section-subtitle">{content.eyebrow}</span>
+        <h2>{content.title}<br /><span className="combination-font">{content.accent}</span></h2>
         <ol className="sg-how-steps">
-          {steps.map((step, index) => (
+          {content.steps.map((step, index) => (
             <li key={step.title} style={{ "--step": index }}>
               <b>{index + 1}</b>
               <h3>{step.title}</h3>

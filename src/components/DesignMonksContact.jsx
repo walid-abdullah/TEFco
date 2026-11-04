@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import BudgetPicker, { formatBudget } from './BudgetPicker';
+import { homeDefaults } from "@/content/home";
 
 const STARTING_BUDGET = 500;
 
-export default function DesignMonksContact({ isModal = false, onClose = null }) {
+export default function DesignMonksContact({ isModal = false, onClose = null, content = homeDefaults.contactForm }) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
 
@@ -252,9 +253,9 @@ export default function DesignMonksContact({ isModal = false, onClose = null }) 
                 marginBottom: '18px',
                 color: 'var(--text-primary)'
               }}>
-                Tell us what you <br />
+                {content.title} <br />
                 <span className="combination-font" style={{ fontStyle: 'italic', fontWeight: '400', color: 'var(--accent-silver)' }}>
-                  need edited.
+                  {content.accent}
                 </span>
               </h2>
 
@@ -275,7 +276,7 @@ export default function DesignMonksContact({ isModal = false, onClose = null }) 
                   }}>
                     <i className="fa-solid fa-bolt"></i>
                   </div>
-                  <span>Guaranteed 24 to 48-hour turnaround on initial drafts</span>
+                  <span>{content.points[0]}</span>
                 </li>
 
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.4' }}>
@@ -294,7 +295,7 @@ export default function DesignMonksContact({ isModal = false, onClose = null }) 
                   }}>
                     <i className="fa-solid fa-lock"></i>
                   </div>
-                  <span>Strict NDA & 100% intellectual property ownership transfer</span>
+                  <span>{content.points[1]}</span>
                 </li>
 
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.4' }}>
@@ -313,7 +314,7 @@ export default function DesignMonksContact({ isModal = false, onClose = null }) 
                   }}>
                     <i className="fa-solid fa-users-gear"></i>
                   </div>
-                  <span>Dedicated Senior Video Editor + Motion Graphics Lead</span>
+                  <span>{content.points[2]}</span>
                 </li>
               </ul>
 
@@ -599,7 +600,7 @@ export default function DesignMonksContact({ isModal = false, onClose = null }) 
                   transition: 'transform 0.2s ease, box-shadow 0.2s ease'
                 }}
               >
-                <span>{isSubmitting ? 'Sending Request...' : "Send Project Brief"}</span>
+                <span>{isSubmitting ? 'Sending Request...' : content.sendButton}</span>
                 <i className="fa-solid fa-arrow-right"></i>
               </button>
             </div>

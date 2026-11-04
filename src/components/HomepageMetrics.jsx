@@ -2,14 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const metrics = [
-  { target: 2000, suffix: "+", label: "projects delivered", tone: "ink" },
-  { target: 48, prefix: "24–", suffix: "h", label: "first-cut time", tone: "1" },
-  { target: 99, suffix: "%", label: "on-time delivery", tone: "4" },
-  { target: 4.9, suffix: "/5", label: "client rating", decimals: 1, tone: "2" },
-];
+const TONES = ["ink", "1", "4", "2"];
 
-export default function HomepageMetrics() {
+export default function HomepageMetrics({ metrics }) {
   const sectionRef = useRef(null);
   const [started, setStarted] = useState(false);
   const [values, setValues] = useState(metrics.map(() => 0));
@@ -42,7 +37,7 @@ export default function HomepageMetrics() {
     const animate = (now) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setValues(metrics.map((metric) => Number((metric.target * eased).toFixed(metric.decimals || 0))));
+      setValues(metrics.map((metric) => Number((metric.target * eased).toFixed(Number.isInteger(metric.target) ? 0 : 1))));
       if (progress < 1) frameId = requestAnimationFrame(animate);
     };
 
@@ -53,7 +48,7 @@ export default function HomepageMetrics() {
   return (
     <div ref={sectionRef} className="sg-metrics" aria-label="Studio metrics">
       {metrics.map((metric, index) => (
-        <div key={metric.label} className={`tone-${metric.tone}`}>
+        <div key={metric.label} className={`tone-${TONES[index % TONES.length]}`}>
           <strong>{metric.prefix}{values[index]}{metric.suffix}</strong>
           <span>{metric.label}</span>
         </div>

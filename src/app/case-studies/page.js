@@ -1,19 +1,14 @@
 import Link from 'next/link';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
-import { pageMeta } from "@/lib/pageMeta";
+import { contentMeta, getContent } from "@/lib/content";
 import { fetchCaseStudies } from "@/sanity/articles";
 
-export const metadata = pageMeta({
-  title: "Video Editing Case Studies & Results | Editly Foundry",
-  description: "Real video editing results: 4.8M organic views for a SaaS founder, 45 clips from one podcast and a 3.8x ROAS ad campaign. See how each was done.",
-  path: "/case-studies",
-});
-
-// New case studies from Sanity appear within a minute.
-export const revalidate = 60;
+export function generateMetadata() {
+  return contentMeta("pageCaseStudies", "/case-studies");
+}
 
 export default async function CaseStudiesPage() {
-  const caseStudies = await fetchCaseStudies();
+  const [caseStudies, { hero, labels }] = await Promise.all([fetchCaseStudies(), getContent("pageCaseStudies")]);
 
   return (
     <div className="case-studies-page" style={{ minHeight: '100vh', padding: '140px 0 100px', position: 'relative' }}>
@@ -24,13 +19,13 @@ export default async function CaseStudiesPage() {
           <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
           <span className="section-subtitle">
             <i className="fa-solid fa-chart-simple" style={{ marginRight: '8px' }}></i>
-            Video editing case studies
+            {hero.eyebrow}
           </span>
           
-            Raw Footage In. <span className="combination-font">Viral Impact Out.</span>
+            {hero.title} <span className="combination-font">{hero.accent}</span>
           </h1>
           <p className="section-description" style={{ maxWidth: '750px', margin: '0 auto', fontSize: '1.15rem', color: 'var(--text-secondary)' }}>
-            Explore how our dedicated post-production pods engineer viral hooks, elevate retention curves, and scale revenue for top brands.
+            {hero.text}
           </p>
         </div>
 
@@ -111,7 +106,7 @@ export default async function CaseStudiesPage() {
                     className="btn btn-primary pop-btn"
                     style={{ padding: '14px 28px', fontSize: '0.95rem' }}
                   >
-                    <span>Read Full Breakdown</span>
+                    <span>{labels.readButton}</span>
                     <i className="fa-solid fa-arrow-right"></i>
                   </Link>
                   <Link
@@ -119,7 +114,7 @@ export default async function CaseStudiesPage() {
                     className="btn btn-outline"
                     style={{ padding: '14px 24px', fontSize: '0.95rem' }}
                   >
-                    <span>Book intro Call</span>
+                    <span>{labels.bookButton}</span>
                   </Link>
                 </div>
               </div>

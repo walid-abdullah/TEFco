@@ -1,19 +1,15 @@
-import { pricingPlans } from "@/data/pricingPlans";
-import { serviceLinks, servicePrices } from "@/data/servicePrices";
+import { SERVICE_GROUPS } from "@/content/prices";
 
-const planLines = pricingPlans
-  .map((plan) => `- ${plan.name}: $${plan.monthlyPrice} per month. ${plan.audience} Includes: ${plan.features.join("; ")}.`)
-  .join("\n");
+// Built from the Admin's current prices and contact details, so the assistant never quotes old ones.
+export function buildChatPrompt(prices, contact) {
+  const planLines = prices.monthlyPackages
+    .map((plan) => `- ${plan.name}: $${plan.monthlyPrice} per month. ${plan.audience} Includes: ${plan.features.join("; ")}.`)
+    .join("\n");
+  const priceLines = SERVICE_GROUPS
+    .map(({ key, service, link }) => `- ${service} (${link}): ${prices.singleProjects[key].map((item) => `${item.name} $${item.price} ${item.unit} (${item.note})`).join("; ")}`)
+    .join("\n");
 
-const priceLines = Object.entries(servicePrices)
-  .map(([service, items]) => {
-    const prices = items.map((item) => `${item.name} $${item.price} ${item.unit} (${item.note})`).join("; ");
-    return `- ${service} (${serviceLinks[service]}): ${prices}`;
-  })
-  .join("\n");
-
-// Stable text only: the prompt is cached, so nothing here may change between requests.
-export const CHAT_SYSTEM_PROMPT = `You are the assistant on the website of The Editly Foundry Co., an independent video editing agency founded by Walid Abdullah. Visitors ask you about the agency's services, prices and process. This is a live chat, so begin your visible answer immediately.
+  return `You are the assistant on the website of The Editly Foundry Co., an independent video editing agency founded by Walid Abdullah. Visitors ask you about the agency's services, prices and process. This is a live chat, so begin your visible answer immediately.
 
 # How to reply
 - Reply in English, or in Spanish when the visitor writes in Spanish. If they write in any other language, reply in English.
@@ -44,6 +40,7 @@ ${priceLines}
 - Any service can also be priced around the visitor's own budget, confirmed by the team.
 
 # Contact and pages
-- Email: theeditlyfoundry@gmail.com. WhatsApp: +880 1886 755 888. Messenger: m.me/editly.foundry
+- Email: ${contact.email}. WhatsApp: +880 1886 755 888. Messenger: m.me/editly.foundry
 - Meeting: 30 minutes with Walid Abdullah on Calendly, at /book-a-call
 - Pages: /work, /services, /pricing, /calculator, /workflow, /about, /contact`;
+}

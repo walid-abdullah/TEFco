@@ -1,23 +1,16 @@
-import { pricingPlans } from "@/data/pricingPlans";
+import { homeDefaults } from "@/content/home";
+import { pricesDefaults } from "@/content/prices";
 import BrandLogo from "./BrandLogo";
 
-const columns = ["In-house hire", "Freelancer", "Editly Foundry"];
-const startingPrice = Math.min(...pricingPlans.map((plan) => plan.monthlyPrice)).toLocaleString("en-US");
+export default function CompareSection({ content = homeDefaults.comparison, plans = pricesDefaults.monthlyPackages }) {
+  const startingPrice = Math.min(...plans.map((plan) => plan.monthlyPrice)).toLocaleString("en-US");
+  const columns = [content.firstColumn, content.secondColumn, content.ourColumnLabel];
 
-const rows = [
-  ["Cost", "Salary, software and management", "Per video, and it varies", `From $${startingPrice} a month`],
-  ["First cut", "After you finish hiring", "Depends on their schedule", "Within 24–48 hours"],
-  ["Who does the work", "One or more new hires", "One person", "A dedicated team"],
-  ["Revisions", "Part of the job", "Often limited", "Unlimited"],
-  ["When things slow down", "You still carry the cost", "You find someone again later", "Pause or cancel anytime"],
-];
-
-export default function CompareSection() {
   return (
     <section className="sg-section sg-compare">
       <div className="container">
-        <span className="section-subtitle">Why a studio</span>
-        <h2>Three ways to get it edited.<br /><span className="combination-font">Here is the difference.</span></h2>
+        <span className="section-subtitle">{content.eyebrow}</span>
+        <h2>{content.title}<br /><span className="combination-font">{content.accent}</span></h2>
         <table className="sg-compare-table" data-rise>
           <thead>
             <tr>
@@ -27,10 +20,10 @@ export default function CompareSection() {
             </tr>
           </thead>
           <tbody>
-            {rows.map(([label, ...cells]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {cells.map((cell, index) => <td key={columns[index]} data-label={columns[index]}>{cell}</td>)}
+            {content.rows.map((row) => (
+              <tr key={row.topic}>
+                <th scope="row">{row.topic}</th>
+                {[row.inHouse, row.freelancer, row.us.replace("{price}", `$${startingPrice}`)].map((cell, index) => <td key={columns[index]} data-label={columns[index]}>{cell}</td>)}
               </tr>
             ))}
           </tbody>

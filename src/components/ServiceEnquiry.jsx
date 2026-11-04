@@ -18,7 +18,7 @@ When I want to start:
 Thanks!`;
 
 // A ready-to-edit message for the service being viewed, which opens in whichever channel the visitor picks.
-export default function ServiceEnquiry({ service }) {
+export default function ServiceEnquiry({ service, content }) {
   const [edited, setEdited] = useState(null);
   const [copied, setCopied] = useState(false);
 
@@ -40,9 +40,9 @@ export default function ServiceEnquiry({ service }) {
     <section className="sg-enquiry on-iris" aria-label={`Ask about ${service}`}>
       <div className="container sg-enquiry-grid">
         <div>
-          <span className="section-subtitle">Like what you see?</span>
-          <h2>Get your <span className="combination-font">{service}</span> edited.</h2>
-          <p>We have written the message for you. Change anything, then send it wherever you prefer.</p>
+          <span className="section-subtitle">{content.eyebrow}</span>
+          <h2>{content.titleStart} <span className="combination-font">{service}</span> {content.titleEnd}</h2>
+          <p>{content.text}</p>
         </div>
         <div className="sg-enquiry-box">
           <label htmlFor="sg-enquiry-message">Your message</label>

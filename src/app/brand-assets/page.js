@@ -1,13 +1,12 @@
 import Link from 'next/link';
-import { pageMeta } from "@/lib/pageMeta";
+import { contentMeta, getContent } from "@/lib/content";
 
-export const metadata = pageMeta({
-  title: "Brand Assets & Logo Files | The Editly Foundry Co.",
-  description: "Download the official logo files and icons of The Editly Foundry Co., and find the brand colours for press and partners.",
-  path: "/brand-assets",
-});
+export function generateMetadata() {
+  return contentMeta("pageBrandAssets", "/brand-assets");
+}
 
-export default function BrandAssetsPage() {
+export default async function BrandAssetsPage() {
+  const { hero } = await getContent("pageBrandAssets");
   const brandColors = [
     { name: 'Violet (primary)', hex: '#5B2EFF' },
     { name: 'Ink (letters and dark backgrounds)', hex: '#0B0B12' },
@@ -46,13 +45,13 @@ export default function BrandAssetsPage() {
         <div className="hero-white sg-page-hero reveal-on-scroll">
           <span className="section-subtitle">
             <i className="fa-solid fa-photo-film" style={{ marginRight: '8px' }}></i>
-            Official Agency Media Kit
+            {hero.eyebrow}
           </span>
           <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
-            Brand Assets & <span className="combination-font">Press Kit</span>
+            {hero.title} <span className="combination-font">{hero.accent}</span>
           </h1>
           <p className="section-description" style={{ maxWidth: '750px', margin: '0 auto', fontSize: '1.15rem', color: 'var(--text-secondary)' }}>
-            Official design resources, vector logo files, typography guidelines, and executive headshots for partners and media outlets.
+            {hero.text}
           </p>
         </div>
 

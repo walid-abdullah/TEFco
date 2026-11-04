@@ -4,11 +4,15 @@ import ClientScripts from "@/components/ClientScripts";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import PromoBanner from "@/components/PromoBanner";
 
-import { client, urlFor } from '@/sanity/client';
+import { client } from '@/sanity/client';
+import { getContent } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
 
 
-import { KEYWORDS, GLOBAL_META, ORGANIZATION } from '@/lib/seoData';
+import { GLOBAL_META, ORGANIZATION } from '@/lib/seoData';
+
+// Edits made in the Admin appear within a minute on every page.
+export const revalidate = 60;
 
 // A CMS outage must degrade to defaults, never take the whole site down.
 async function fetchOrNull(query) {
@@ -21,42 +25,24 @@ async function fetchOrNull(query) {
 }
 
 export async function generateMetadata() {
-  const settings = await fetchOrNull(`*[_type == "globalSettings"][0]`);
-  const siteUrl = SITE_URL;
+  const site = await getContent('siteContent');
+  const { favicon, shareImage } = site.logos;
 
-  const seoTitle = settings?.seoTitle || GLOBAL_META.siteTitle;
-  const seoDescription = settings?.seoDescription || GLOBAL_META.siteDescription;
-  const seoKeywords = settings?.seoKeywords ? settings.seoKeywords.split(',').map(k => k.trim()) : KEYWORDS;
-
-  const metadata = {
-    metadataBase: new URL(siteUrl),
-    title: seoTitle,
-    description: seoDescription,
-    keywords: seoKeywords,
-    openGraph: {
-      title: seoTitle,
-      description: seoDescription,
-      type: 'website',
-      siteName: ORGANIZATION.name,
-      url: siteUrl,
-      images: [{ url: settings?.seoImage ? urlFor(settings.seoImage).url() : GLOBAL_META.ogImage }]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: seoTitle,
-      description: seoDescription,
-      images: [settings?.seoImage ? urlFor(settings.seoImage).url() : GLOBAL_META.ogImage]
-    }
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: GLOBAL_META.siteTitle,
+    description: GLOBAL_META.siteDescription,
+    icons: favicon.startsWith('http') ? { icon: favicon, apple: favicon } : undefined,
+    openGraph: { title: GLOBAL_META.siteTitle, description: GLOBAL_META.siteDescription, type: 'website', siteName: ORGANIZATION.name, url: SITE_URL, images: [{ url: shareImage }] },
+    twitter: { card: 'summary_large_image', title: GLOBAL_META.siteTitle, description: GLOBAL_META.siteDescription, images: [shareImage] },
   };
-
-  return metadata;
 }
 
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export default async function RootLayout({ children }) {
-  const settings = await fetchOrNull(`*[_type == "globalSettings"][0]`);
+  const site = await getContent('siteContent');
   const bannerSettings = await fetchOrNull(`*[_type == "promoBanner"][0]`);
 
   const orgLd = {
@@ -65,8 +51,8 @@ export default async function RootLayout({ children }) {
     name: ORGANIZATION.name,
     url: ORGANIZATION.url,
     logo: ORGANIZATION.logo,
-    email: ORGANIZATION.email,
-    telephone: ORGANIZATION.phone,
+    email: site.contact.email,
+    telephone: `+${site.contact.whatsappNumber}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: ORGANIZATION.address.street,
@@ -103,7 +89,7 @@ export default async function RootLayout({ children }) {
       <body>
         <PromoBanner banner={bannerSettings} />
         <ClientScripts />
-        <LayoutWrapper settings={settings}>{children}</LayoutWrapper>
+        <LayoutWrapper site={site}>{children}</LayoutWrapper>
         <Analytics />
         <SpeedInsights />
       </body>

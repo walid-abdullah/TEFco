@@ -60,7 +60,8 @@ function WorkCard({ project, onOpen }) {
 
 // Only the video, at its true shape, sized to fit the screen.
 
-export default function WorkGallery({ sanityProjects = [] }) {
+export default function WorkGallery({ sanityProjects = [], content }) {
+  const filterLabels = { podcast: content.filters.podcast, "talking-head": content.filters.talkingHead, reels: content.filters.reels, saas: content.filters.motion, promo: content.filters.promo };
   const [activeFilter, setActiveFilter] = useState("podcast");
   const [selectedProject, setSelectedProject] = useState(null);
   const [visibleCount, setVisibleCount] = useState(6);
@@ -76,10 +77,10 @@ export default function WorkGallery({ sanityProjects = [] }) {
       <section className="sg-phero hero-ink on-ink">
         <div className="container">
           <h1>
-          <span className="section-subtitle">Video editing portfolio</span>
-          Work made to <span className="combination-font">hold attention.</span></h1>
+          <span className="section-subtitle">{content.hero.eyebrow}</span>
+          {content.hero.title} <span className="combination-font">{content.hero.accent}</span></h1>
           <div className="sg-phero-foot">
-            <p>Reels, podcasts, talking-head films, motion graphics and paid creative we have edited.</p>
+            <p>{content.hero.text}</p>
           </div>
         </div>
       </section>
@@ -87,7 +88,7 @@ export default function WorkGallery({ sanityProjects = [] }) {
       <div className="container sg-work-body">
         <nav className="sg-filters" aria-label="Filter work by format">
           {filters.map((filter) => (
-            <button key={filter.id} type="button" className={activeFilter === filter.id ? "is-active" : ""} onClick={() => { setActiveFilter(filter.id); setVisibleCount(6); }}>{filter.label}</button>
+            <button key={filter.id} type="button" className={activeFilter === filter.id ? "is-active" : ""} onClick={() => { setActiveFilter(filter.id); setVisibleCount(6); }}>{filterLabels[filter.id]}</button>
           ))}
         </nav>
 
@@ -97,12 +98,12 @@ export default function WorkGallery({ sanityProjects = [] }) {
 
         {visibleCount < matchingProjectCount && (
           <button type="button" className="btn btn-primary sg-more" onClick={() => setVisibleCount((count) => count + 6)}>
-            View more projects
+            {content.filters.moreButton}
           </button>
         )}
       </div>
 
-      <ServiceEnquiry service={filters.find((filter) => filter.id === activeFilter).service} />
+      <ServiceEnquiry service={filters.find((filter) => filter.id === activeFilter).service} content={content.enquiry} />
 
       {selectedProject && <ProjectPlayer project={selectedProject} onClose={() => setSelectedProject(null)} />}
     </main>
