@@ -24,6 +24,14 @@ export default {
       initialValue: 'reels'
     },
     {
+      name: 'slug',
+      title: 'Page address',
+      type: 'slug',
+      description: 'Press Generate. The case study gets its own page once this is set.',
+      options: { source: 'headline', maxLength: 96 },
+      validation: (Rule) => Rule.required(),
+    },
+    {
       name: 'headline',
       title: 'Outcome Headline',
       type: 'string',

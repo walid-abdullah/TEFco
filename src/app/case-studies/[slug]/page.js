@@ -1,14 +1,72 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
+import WorkflowExplainerVideo from '@/components/WorkflowExplainerVideo';
+import { pageMeta } from '@/lib/pageMeta';
+import { fetchCaseStudies } from '@/sanity/articles';
 
-// Every address here shows the same story for now, so search engines are pointed at the list.
-export const metadata = {
-  title: 'Case Study: 4.8M Organic Views in 60 Days | Editly Foundry',
-  description: 'How we took a SaaS founding team from low-retention recordings to +4.8M organic views in 60 days.',
-  alternates: { canonical: '/case-studies' },
-};
+const FULL_STORY_SLUG = "saas-founder-reels-case-study";
+const findStudy = async (slug) => (await fetchCaseStudies()).find((study) => study.slug === slug);
 
-export default function CaseStudyDetailPage({ params }) {
+export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const study = await findStudy(slug);
+  if (!study) return { title: "Case Study Not Found" };
+  const title = study.seoTitle || `${study.title.slice(0, 40)} | Editly Foundry Case Study`;
+  const description = (study.description || "").length > 155 ? `${study.description.slice(0, 152).replace(/\s+\S*$/, "")}...` : study.description;
+  return pageMeta({ title, description, path: `/case-studies/${slug}`, image: study.image || undefined });
+}
+
+// One story, built from the case study's own details.
+function CaseStudy({ study }) {
+  return (
+    <main className="sg-page sg-case">
+      <section className="sg-phero hero-ink on-ink">
+        <div className="container">
+          <h1>
+            <span className="section-subtitle">Video editing case study: {study.client}</span>
+            {study.title}
+          </h1>
+          <div className="sg-phero-foot"><p>{study.description}</p></div>
+        </div>
+      </section>
+      <section className="sg-band">
+        <div className="container">
+          {study.metrics.length > 0 && (
+            <div className="sg-case-metrics">
+              {study.metrics.map((metric) => (
+                <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>
+              ))}
+            </div>
+          )}
+          {study.videoUrl && <WorkflowExplainerVideo videoUrl={study.videoUrl} posterUrl={study.image} ariaLabel={study.title} aspectRatio="16 / 9" />}
+          <div className="sg-guide">
+            {study.problem && <article><h2>The challenge</h2><p>{study.problem}</p></article>}
+            {study.solution && <article><h2>What we did</h2><p>{study.solution}</p></article>}
+            {study.results?.length > 0 && <article><h2>The results</h2><ul>{study.results.map((result) => <li key={result}>{result}</li>)}</ul></article>}
+            {study.deliverables && <article><h2>What we delivered</h2><p>{study.deliverables}</p></article>}
+            {study.turnaround && <article><h2>Turnaround</h2><p>{study.turnaround}</p></article>}
+          </div>
+          <div className="sg-case-actions">
+            <Link href="/book-a-call" className="btn btn-primary">Book a call <span aria-hidden="true">→</span></Link>
+            <Link href="/case-studies" className="sg-link">All case studies <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default async function CaseStudyDetailPage({ params }) {
+  const { slug } = await params;
+  const study = await findStudy(slug);
+  if (!study) notFound();
+  return slug === FULL_STORY_SLUG ? <FullStory /> : <CaseStudy study={study} />;
+}
+
+function FullStory() {
   return (
     <div className="case-study-detail-page" style={{ minHeight: '100vh', padding: '140px 0 100px', position: 'relative' }}>
       <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>

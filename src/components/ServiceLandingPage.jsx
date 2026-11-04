@@ -6,6 +6,7 @@ import FAQSchema from "@/components/FAQSchema";
 import JsonLd from "@/components/JsonLd";
 import ProjectPlayer from "@/components/ProjectPlayer";
 import ServicePricing from "@/components/ServicePricing";
+import { serviceGuides } from "@/data/serviceGuides";
 import { SITE_URL } from "@/lib/site";
 import { useSitePath } from "@/lib/useSitePath";
 import WorkflowExplainerVideo from "@/components/WorkflowExplainerVideo";
@@ -23,6 +24,8 @@ export default function ServiceLandingPage({ service, work = [] }) {
   const pathname = useSitePath();
   const [selectedVideo, setSelectedVideo] = useState(null);
   const isPortrait = service.mediaMode === "portrait";
+  const guide = serviceGuides[pathname];
+  const faqs = [...service.faqs, ...(guide?.faqs || [])];
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -38,7 +41,7 @@ export default function ServiceLandingPage({ service, work = [] }) {
   return (
     <main className="sg-page">
       <JsonLd data={serviceLd} />
-      <FAQSchema faqs={service.faqs.map(([question, answer]) => ({ question, answer }))} />
+      <FAQSchema faqs={faqs.map(([question, answer]) => ({ question, answer }))} />
       <section className="sg-phero hero-ink on-ink">
         <div className="container">
           <h1>
@@ -154,6 +157,23 @@ export default function ServiceLandingPage({ service, work = [] }) {
 
       <ServicePricing service={service.serviceName} />
 
+      {guide && (
+        <section className="sg-band">
+          <div className="container">
+            <span className="section-subtitle">{guide.label}</span>
+            <h2 className="sg-narrow">{guide.title}</h2>
+            <div className="sg-guide">
+              {guide.sections.map(([heading, paragraphs]) => (
+                <article key={heading} data-rise>
+                  <h3>{heading}</h3>
+                  {paragraphs.map((text) => <p key={text}>{text}</p>)}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="sg-faq">
         <div className="container sg-faq-grid">
           <div>
@@ -161,7 +181,7 @@ export default function ServiceLandingPage({ service, work = [] }) {
             <h2>Good questions.<br /><span className="combination-font">Clear answers.</span></h2>
           </div>
           <div className="sg-faq-list">
-            {service.faqs.map(([question, answer]) => (
+            {faqs.map(([question, answer]) => (
               <details key={question}>
                 <summary><span>{question}</span><i aria-hidden="true" /></summary>
                 <p>{answer}</p>

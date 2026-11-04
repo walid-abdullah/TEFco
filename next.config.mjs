@@ -24,6 +24,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/case-studies/alex-hormozi-style-saas-reels',
+        destination: '/case-studies/saas-founder-reels-case-study',
+        permanent: true,
+      },
+      {
         source: '/booking',
         destination: '/book-a-call',
         permanent: true,

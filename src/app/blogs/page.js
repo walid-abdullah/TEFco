@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BLOGS_DATA } from '@/lib/seoData';
+import { fetchBlogs } from '@/sanity/articles';
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta({
@@ -8,7 +8,12 @@ export const metadata = pageMeta({
   path: "/blogs",
 });
 
-export default function BlogsPage() {
+// New posts from Sanity appear within a minute.
+export const revalidate = 60;
+
+export default async function BlogsPage() {
+  const articles = await fetchBlogs();
+
   return (
     <div className="blogs-page" style={{ paddingTop: '120px', paddingBottom: '100px', minHeight: '100vh', position: 'relative' }}>
       
@@ -36,7 +41,7 @@ export default function BlogsPage() {
           gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
           gap: '30px'
         }}>
-          {BLOGS_DATA.map((article, idx) => (
+          {articles.map((article, idx) => (
             <article 
               key={article.slug || idx} 
               className="glass-card pop-hover"

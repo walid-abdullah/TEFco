@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 import { pageMeta } from "@/lib/pageMeta";
+import { fetchCaseStudies } from "@/sanity/articles";
 
 export const metadata = pageMeta({
   title: "Video Editing Case Studies & Results | Editly Foundry",
@@ -8,51 +9,11 @@ export const metadata = pageMeta({
   path: "/case-studies",
 });
 
-export default function CaseStudiesPage() {
-  const caseStudies = [
-    {
-      slug: 'alex-hormozi-style-saas-reels',
-      client: 'ScaleFlow AI (B2B SaaS)',
-      title: 'How We Scaled A SaaS Founder To 4.8M Organic Views in 60 Days',
-      category: 'Short-Form Viral',
-      metrics: [
-        { label: 'Organic Views', value: '+4.8M', icon: 'fa-solid fa-eye' },
-        { label: 'Hook Retention', value: '74.2%', icon: 'fa-solid fa-chart-line' },
-        { label: 'Qualified Pipeline', value: '$380K', icon: 'fa-solid fa-dollar-sign' }
-      ],
-      description: 'We took the founder’s raw Loom and webcam recordings, re-engineered the first 3-second hooks with dynamic 3D pop-ins, kinetic sound design, and studio color grading.',
-      turnaround: '36 Hours',
-      deliverables: '30 Vertical Reels & YouTube Shorts'
-    },
-    {
-      slug: 'the-growth-podcast-rebrand',
-      client: 'The Modern Creator Podcast',
-      title: 'Transforming a Flat 2-Hour Podcast into 45 High-Converting Clips',
-      category: 'Long-Form & Repurposing',
-      metrics: [
-        { label: 'Episode Downloads', value: '+240%', icon: 'fa-solid fa-podcast' },
-        { label: 'Average Watch Time', value: '18:42 min', icon: 'fa-solid fa-clock' },
-        { label: 'Subscriber Growth', value: '+85K', icon: 'fa-solid fa-user-plus' }
-      ],
-      description: 'Multi-cam audio-synced editing, dynamic zoom pacing to eliminate dead air, professional broadcast audio mastering, and 15 viral micro-clips delivered every Monday.',
-      turnaround: '48 Hours',
-      deliverables: '4 Full Episodes + 60 Micro Clips / mo'
-    },
-    {
-      slug: 'hypercharge-ecommerce-ad-campaign',
-      client: 'Aura Athletics (DTC Fitness)',
-      title: '3.8x ROAS Meta & TikTok Ad Campaign Transformation',
-      category: 'High-Converting Paid Ads',
-      metrics: [
-        { label: 'Paid ROAS Spike', value: '3.8x', icon: 'fa-solid fa-arrow-trend-up' },
-        { label: 'Click-Through Rate', value: '4.6%', icon: 'fa-solid fa-hand-pointer' },
-        { label: 'Ad Spend Scaled', value: '$120K+', icon: 'fa-solid fa-coins' }
-      ],
-      description: 'Engineered 12 high-converting UGC variants with hook variations, split-screen comparisons, and fast-paced sound design tested against baseline ad creatives.',
-      turnaround: '24 Hours Express',
-      deliverables: '12 Dynamic Paid Ad Creatives'
-    }
-  ];
+// New case studies from Sanity appear within a minute.
+export const revalidate = 60;
+
+export default async function CaseStudiesPage() {
+  const caseStudies = await fetchCaseStudies();
 
   return (
     <div className="case-studies-page" style={{ minHeight: '100vh', padding: '140px 0 100px', position: 'relative' }}>

@@ -10,6 +10,7 @@ const NAMES = {
   "ugc-ads": "UGC Ads",
   "book-a-call": "Book a Call",
   blogs: "Blog",
+  "video-editing-agency-vs-freelancer": "Agency vs Freelancer",
   career: "Careers",
 };
 // Segments with no page of their own stay out of the trail.

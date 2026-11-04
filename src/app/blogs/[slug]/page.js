@@ -1,12 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BLOGS_DATA, ORGANIZATION } from '@/lib/seoData';
+import { PortableText } from '@portabletext/react';
+import { fetchBlogs } from '@/sanity/articles';
 import { pageMeta } from '@/lib/pageMeta';
+
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const article = BLOGS_DATA.find((a) => a.slug === slug);
+  const article = (await fetchBlogs()).find((a) => a.slug === slug);
 
   if (!article) {
     return { title: 'Article Not Found | The Editly Foundry Co.' };
@@ -14,7 +17,7 @@ export async function generateMetadata({ params }) {
 
   return pageMeta({
     title: article.seoTitle || article.title,
-    description: article.seoDescription,
+    description: article.seoDescription || article.excerpt,
     path: `/blogs/${slug}`,
     image: article.thumbnail,
   });
@@ -22,13 +25,14 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const article = BLOGS_DATA.find((a) => a.slug === slug);
+  const articles = await fetchBlogs();
+  const article = articles.find((a) => a.slug === slug);
 
   if (!article) {
     notFound();
   }
 
-  const relatedArticles = BLOGS_DATA.filter((a) => a.slug !== slug).slice(0, 2);
+  const relatedArticles = articles.filter((a) => a.slug !== slug).slice(0, 2);
 
   return (
     <article className="blog-detail-page" style={{ paddingTop: '130px', paddingBottom: '100px', minHeight: '100vh', position: 'relative' }}>
@@ -137,6 +141,7 @@ export default async function BlogDetailPage({ params }) {
             {article.excerpt}
           </p>
 
+          {article.body ? <div className="sg-legal-doc"><PortableText value={article.body} /></div> : (
           <div style={{ display: 'grid', gap: '24px' }}>
             {article.content.map((paragraph, pIdx) => (
               <p key={pIdx} style={{ margin: 0, color: 'var(--text-secondary)' }}>
@@ -144,6 +149,7 @@ export default async function BlogDetailPage({ params }) {
               </p>
             ))}
           </div>
+          )}
 
           {/* CTA Box inside Article */}
           <div style={{

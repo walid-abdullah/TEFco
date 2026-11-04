@@ -1,5 +1,8 @@
-import { BLOGS_DATA } from '@/lib/seoData';
 import { SITE_URL } from '@/lib/site';
+import { fetchBlogs, fetchCaseStudies } from '@/sanity/articles';
+
+// New posts and case studies from Sanity join the sitemap within the hour.
+export const revalidate = 3600;
 
 const PAGES = [
   ['', 1],
@@ -12,6 +15,7 @@ const PAGES = [
   ['/work', 0.9],
   ['/pricing', 0.9],
   ['/book-a-call', 0.9],
+  ['/video-editing-agency-vs-freelancer', 0.85],
   ['/case-studies', 0.8],
   ['/workflow', 0.8],
   ['/calculator', 0.8],
@@ -24,9 +28,11 @@ const PAGES = [
   ['/legal/privacy-policy', 0.2],
 ];
 
-export default function sitemap() {
+export default async function sitemap() {
+  const [blogs, studies] = await Promise.all([fetchBlogs(), fetchCaseStudies()]);
   return [
     ...PAGES.map(([path, priority]) => ({ url: `${SITE_URL}${path}`, priority })),
-    ...BLOGS_DATA.map((blog) => ({ url: `${SITE_URL}/blogs/${blog.slug}`, priority: 0.7 })),
+    ...studies.map((study) => ({ url: `${SITE_URL}/case-studies/${study.slug}`, priority: 0.75 })),
+    ...blogs.map((blog) => ({ url: `${SITE_URL}/blogs/${blog.slug}`, priority: 0.7 })),
   ];
 }

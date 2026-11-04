@@ -18,6 +18,8 @@ export const structure = (S) =>
     .items([
       list(S, 'Work videos', 'portfolio', ImagesIcon),
       list(S, 'Client reviews', 'testimonial', StarIcon),
+      list(S, 'Blog posts', 'post', DocumentIcon),
+      list(S, 'Case studies', 'caseStudy', StarIcon),
       list(S, 'FAQ', 'faq', DocumentIcon),
       list(S, 'Client logos', 'clientLogo', ImagesIcon),
       single(S, 'Founder video', 'homepage', HomeIcon),

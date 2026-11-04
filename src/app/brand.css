@@ -1604,3 +1604,18 @@ html[data-theme] .sg-legal-doc h2 { margin-top: 40px; margin-bottom: 0; font-siz
 .sg-legal-doc li + li { margin-top: 8px; }
 .sg-legal-doc a { color: var(--iris); }
 .sg-legal-doc strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Service guides and case studies ---------- */
+.sg-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(32px, 6vw, 96px); margin-top: clamp(32px, 4vw, 56px); }
+html[data-theme] .sg-guide h2, html[data-theme] .sg-guide h3 { margin: 0 0 12px; font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important; line-height: 1.25 !important; color: var(--ink); }
+.sg-guide p, .sg-guide li { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; }
+.sg-guide p { margin: 0; }
+.sg-guide p + p { margin-top: 12px; }
+.sg-guide ul { margin: 0; padding-left: 20px; }
+.sg-case-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
+.sg-case-metrics > div { padding: 24px; background: var(--mist); }
+.sg-case-metrics strong { display: block; font-family: 'Clash Display', sans-serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 600; line-height: 1.1; color: var(--iris); }
+.sg-case-metrics span { display: block; margin-top: 8px; color: var(--text-secondary); }
+.sg-case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 800px) { .sg-guide { grid-template-columns: minmax(0, 1fr); } }
+.sg-columns article p + p { margin-top: 12px; }

@@ -79,6 +79,7 @@ const columns = [
     title: 'Resources',
     links: [
       ['/case-studies', 'Case studies'],
+      ['/video-editing-agency-vs-freelancer', 'Agency vs freelancer'],
       ['/blogs', 'Blog'],
       ['/career', 'Careers'],
       ['/brand-assets', 'Brand assets'],
