@@ -1,75 +1,32 @@
-import { ORGANIZATION, BLOGS_DATA } from '@/lib/seoData';
-
+import { BLOGS_DATA } from '@/lib/seoData';
 import { SITE_URL } from '@/lib/site';
 
+const PAGES = [
+  ['', 1],
+  ['/services', 0.95],
+  ['/services/reels-shorts', 0.9],
+  ['/services/podcasts', 0.9],
+  ['/services/talking-head', 0.9],
+  ['/services/ugc-ads', 0.9],
+  ['/services/motion-graphics', 0.9],
+  ['/work', 0.9],
+  ['/pricing', 0.9],
+  ['/book-a-call', 0.9],
+  ['/case-studies', 0.8],
+  ['/workflow', 0.8],
+  ['/calculator', 0.8],
+  ['/about', 0.8],
+  ['/contact', 0.8],
+  ['/blogs', 0.8],
+  ['/career', 0.5],
+  ['/brand-assets', 0.4],
+  ['/legal/terms', 0.2],
+  ['/legal/privacy-policy', 0.2],
+];
+
 export default function sitemap() {
-  const baseUrl = SITE_URL;
-  const serviceSlugs = [
-    'reels-shorts',
-    'podcasts',
-    'talking-head',
-    'ugc-ads',
-    'motion-graphics',
-  ];
-
-  const serviceUrls = serviceSlugs.map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
-
-  const blogUrls = (BLOGS_DATA || []).map((blog) => ({
-    url: `${baseUrl}/blogs/${blog.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
-
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    ...serviceUrls,
-    {
-      url: `${baseUrl}/work`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    ...blogUrls,
-    {
-      url: `${baseUrl}/book-a-call`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    ...PAGES.map(([path, priority]) => ({ url: `${SITE_URL}${path}`, priority })),
+    ...BLOGS_DATA.map((blog) => ({ url: `${SITE_URL}/blogs/${blog.slug}`, priority: 0.7 })),
   ];
 }

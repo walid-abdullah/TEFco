@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/brand-assets' },
-  title: 'Brand Assets & Media Kit | The Editly Foundry Co.',
-  description: 'Download official media kit assets, logos, brand guidelines, and executive bios for The Editly Foundry Co.'
-};
+export const metadata = pageMeta({
+  title: "Brand Assets & Logo Files | The Editly Foundry Co.",
+  description: "Download the official logo files and icons of The Editly Foundry Co., and find the brand colours for press and partners.",
+  path: "/brand-assets",
+});
 
 export default function BrandAssetsPage() {
   const brandColors = [

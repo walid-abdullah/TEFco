@@ -4,14 +4,15 @@ import WorkflowExplainerVideo from "./WorkflowExplainerVideo";
 
 export default function HomepageFoundryHero({ videoUrl, posterUrl, logos = [] }) {
   const finalVideoUrl = videoUrl || process.env.NEXT_PUBLIC_FOUNDER_VIDEO_URL || process.env.NEXT_PUBLIC_HOME_SHOWREEL_URL || "";
-  const finalPosterUrl = posterUrl || "/Picture/square.png";
+  const finalPosterUrl = posterUrl || "/Picture/square.jpg";
 
   return (
     <div className="sg-group is-first on-ink hero-beam">
       <section className="sg-hero">
         <div className="container home-foundry-hero-copy">
+          <h1>
           <span className="section-subtitle">Independent Video Editing Agency</span>
-          <h1>Video that keeps<br /><span className="combination-font">people watching.</span></h1>
+          Video that keeps<br /><span className="combination-font">people watching.</span></h1>
           <div className="sg-hero-foot">
             <p>We edit reels, podcasts, talking-head videos, UGC ads and motion graphics for founders and brands.</p>
             <div className="home-foundry-hero-actions">

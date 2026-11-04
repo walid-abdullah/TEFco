@@ -77,7 +77,7 @@ export default function WorkflowExplainerVideo({
               />
             ) : (
               <img
-                src={posterUrl || "/Picture/square.png"}
+                src={posterUrl || "/Picture/square.jpg"}
                 alt={ariaLabel}
                 style={{
                   width: "100%",

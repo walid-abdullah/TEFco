@@ -1,10 +1,11 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/services/podcasts' },
-  title: "Podcast Editing | The Editly Foundry",
-  description: "Podcast editing and content systems for conversations people want to finish.",
-};
+export const metadata = pageMeta({
+  title: "Video Podcast Editing Service | The Editly Foundry Co.",
+  description: "Video podcast editing with audio cleanup, chapters and social clips from every episode. For shows and brands in the US, UK and Europe.",
+  path: "/services/podcasts",
+});
 
 export default function PodcastsPage() {
   return <ServiceLandingPage service={{

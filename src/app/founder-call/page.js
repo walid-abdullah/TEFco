@@ -15,7 +15,7 @@ export default function FounderCall() {
           
           <div className="section-header text-center reveal-on-scroll">
             <div style={{ width: '100px', height: '100px', borderRadius: '50%', overflow: 'hidden', margin: '0 auto 20px', border: '3px solid var(--accent-blue)', boxShadow: '0 0 20px rgba(25, 118, 210, 0.3)' }}>
-              <img src="/Picture/square.png" alt="Walid Abdullah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src="/Picture/square.jpg" alt="Walid Abdullah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <span className="section-subtitle" style={{ fontSize: '1.2rem', fontWeight: '700', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--accent-blue)' }}>Strategy Session</span>
             <h1 className="section-title" style={{ fontSize: '3rem', marginBottom: '15px' }}>Meet with <span className="combination-font">Walid Abdullah</span></h1>

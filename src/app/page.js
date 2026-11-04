@@ -12,6 +12,7 @@ import HomepageFoundryHero from "@/components/HomepageFoundryHero";
 import ClientReviewsSection from "@/components/ClientReviewsSection";
 import HomepageMetrics from "@/components/HomepageMetrics";
 import HomepageGSAPOrchestrator from "@/components/HomepageGSAPOrchestrator";
+import { pageMeta } from "@/lib/pageMeta";
 
 // Changes made in Sanity appear within a minute.
 export const revalidate = 60;
@@ -25,7 +26,11 @@ const HOME_QUERY = `{
   "reviews": *[_type == "testimonial"] | order(_createdAt desc){ _id, clientName, clientRole, clientImage, isVideo, videoUrl, videoThumbnail, review, rating }
 }`;
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMeta({
+  title: "Video Editing Agency for Brands & Creators | Editly Foundry",
+  description: "Video editing agency for brands and founders in North America, the UK, Europe and South America. Reels, podcasts, UGC ads and motion graphics.",
+  path: "/",
+});
 
 const CATEGORY_LABELS = { reels: "Reels & Shorts", saas: "Motion Graphics", podcast: "Podcast", "talking-head": "Talking Head", promo: "Paid Creative" };
 const formatLabel = (category) => CATEGORY_LABELS[category] || category || "Selected work";
@@ -42,7 +47,7 @@ export default async function Home() {
   const heroVideoUrl = homepageData?.founderVideoUrl || process.env.NEXT_PUBLIC_FOUNDER_VIDEO_URL || process.env.NEXT_PUBLIC_HOME_SHOWREEL_URL || "";
   const heroPosterUrl = homepageData?.founderVideoThumbnail?.asset 
     ? urlFor(homepageData.founderVideoThumbnail).width(1600).auto("format").url() 
-    : "/Picture/square.png";
+    : "/Picture/square.jpg";
 
   const faqs = faqData?.length ? faqData.slice(0, 4) : [
     { _id: "home-faq-1", question: "How quickly can we start?", answer: "Most projects begin within a few working days, with a first cut typically delivered within 24–48 hours." },

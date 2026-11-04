@@ -207,8 +207,9 @@ export default function AboutPage() {
     <main className="sg-page">
       <section className="sg-phero sg-ab-hero">
         <div className="container">
-          <span className="section-subtitle">About the studio</span>
-          <h1>We turn raw ideas into <span className="combination-font">finished momentum.</span></h1>
+          <h1>
+          <span className="section-subtitle">About our video editing studio</span>
+          We turn raw ideas into <span className="combination-font">finished momentum.</span></h1>
           <div className="sg-phero-foot">
             <p>The Editly Foundry is a post-production studio for people building something worth paying attention to. We combine editorial judgment, design discipline and a dependable production system so teams can publish with confidence.</p>
             <div className="sg-phero-actions">
@@ -274,7 +275,7 @@ export default function AboutPage() {
       <section className="sg-band">
         <div className="container sg-ab-founder">
         <div className="sg-ab-founder-img">
-          <Image src="/Picture/square.png" alt="Walid Abdullah, founder of The Editly Foundry" loading="lazy" width="1000" height="1000" />
+          <Image src="/Picture/square.jpg" alt="Walid Abdullah, founder of The Editly Foundry" loading="lazy" width="1000" height="1000" />
         </div>
         <div className="sg-ab-founder-copy">
           <span className="section-subtitle">The founder</span>
@@ -302,7 +303,7 @@ export default function AboutPage() {
             </div>
             <WorkflowExplainerVideo
               videoUrl={founderVideoUrl}
-              posterUrl="/Picture/square.png"
+              posterUrl="/Picture/square.jpg"
               ariaLabel="Walid Abdullah explains the Editly Foundry system"
             />
           </div>

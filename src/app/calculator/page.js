@@ -52,11 +52,12 @@ export default function CalculatorPage() {
         
         {/* Page Header */}
         <div className="on-iris sg-page-hero reveal-on-scroll">
+          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
           <span className="section-subtitle">
             <i className="fa-solid fa-calculator" style={{ marginRight: '8px' }}></i>
-            Interactive Retainer & ROI Estimator
+            Video editing cost calculator
           </span>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
+          
             Calculate Your Video Output & <span className="combination-font">Annual Savings</span>
           </h1>
           <p className="section-description" style={{ maxWidth: '750px', margin: '0 auto', fontSize: '1.15rem', color: 'var(--text-secondary)' }}>

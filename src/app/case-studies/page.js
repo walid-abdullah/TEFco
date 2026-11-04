@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/case-studies' },
-  title: 'Case Studies | The Editly Foundry Co.',
-  description: 'Explore our deep-dive video editing case studies with interactive before & after transformations, organic view spikes, and audience retention metrics.'
-};
+export const metadata = pageMeta({
+  title: "Video Editing Case Studies & Results | Editly Foundry",
+  description: "Real video editing results: 4.8M organic views for a SaaS founder, 45 clips from one podcast and a 3.8x ROAS ad campaign. See how each was done.",
+  path: "/case-studies",
+});
 
 export default function CaseStudiesPage() {
   const caseStudies = [
@@ -59,11 +60,12 @@ export default function CaseStudiesPage() {
         
         {/* Header */}
         <div className="on-ink hero-ink sg-page-hero reveal-on-scroll">
+          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
           <span className="section-subtitle">
             <i className="fa-solid fa-chart-simple" style={{ marginRight: '8px' }}></i>
-            Proven Production Results
+            Video editing case studies
           </span>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 3.8rem)', fontWeight: '800', marginBottom: '20px' }}>
+          
             Raw Footage In. <span className="combination-font">Viral Impact Out.</span>
           </h1>
           <p className="section-description" style={{ maxWidth: '750px', margin: '0 auto', fontSize: '1.15rem', color: 'var(--text-secondary)' }}>

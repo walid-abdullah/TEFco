@@ -1,10 +1,11 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/services/reels-shorts' },
-  title: "Reels & Shorts | The Editly Foundry",
-  description: "Short-form editing built for retention, rhythm, and repeatable publishing.",
-};
+export const metadata = pageMeta({
+  title: "Reels & Shorts Editing Service | The Editly Foundry Co.",
+  description: "Short-form video editing for Instagram Reels, YouTube Shorts and TikTok. Hooks, captions and pacing that hold attention, for brands in the US, UK and Europe.",
+  path: "/services/reels-shorts",
+});
 
 export default function ReelsShortsPage() {
   return <ServiceLandingPage service={{

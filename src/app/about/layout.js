@@ -1,36 +1,10 @@
-import { SITE_URL as siteUrl } from "@/lib/site";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  title: "About The Editly Foundry | Video Editing & Post-Production Studio",
-  description:
-    "Meet The Editly Foundry, a remote-first video editing and post-production studio helping founders, creators, SaaS teams, and brands publish better content.",
-  keywords: [
-    "video editing studio",
-    "post-production studio",
-    "video editing agency",
-    "podcast editing",
-    "short-form video editing",
-    "motion graphics studio",
-    "The Editly Foundry",
-  ],
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About The Editly Foundry | Video Editing & Post-Production Studio",
-    description:
-      "Meet the team and process behind The Editly Foundry, a remote-first video editing studio for ambitious teams.",
-    url: `${siteUrl}/about`,
-    type: "website",
-    siteName: "The Editly Foundry Co.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About The Editly Foundry",
-    description:
-      "Meet the team and process behind The Editly Foundry video editing studio.",
-  },
-};
+export const metadata = pageMeta({
+  title: "About Our Video Editing Agency | The Editly Foundry Co.",
+  description: "Meet The Editly Foundry Co., a video editing agency founded by Walid Abdullah for founders, creators and SaaS teams in North America, the UK and Europe.",
+  path: "/about",
+});
 
 export default function AboutLayout({ children }) {
   return children;

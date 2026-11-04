@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import BeforeAfterSlider from '@/components/BeforeAfterSlider';
 
+// Every address here shows the same story for now, so search engines are pointed at the list.
+export const metadata = {
+  title: 'Case Study: 4.8M Organic Views in 60 Days | Editly Foundry',
+  description: 'How we took a SaaS founding team from low-retention recordings to +4.8M organic views in 60 days.',
+  alternates: { canonical: '/case-studies' },
+};
+
 export default function CaseStudyDetailPage({ params }) {
   return (
     <div className="case-study-detail-page" style={{ minHeight: '100vh', padding: '140px 0 100px', position: 'relative' }}>

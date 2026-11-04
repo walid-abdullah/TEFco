@@ -1,10 +1,11 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/services/motion-graphics' },
-  title: "Motion Graphics | The Editly Foundry",
-  description: "Motion graphics, product films and launch videos that make complex ideas feel obvious.",
-};
+export const metadata = pageMeta({
+  title: "Motion Graphics for SaaS & Product Videos | Editly Foundry",
+  description: "Motion graphics, explainers and product videos that make complex ideas obvious. For SaaS teams and brands in the US, UK and Europe.",
+  path: "/services/motion-graphics",
+});
 
 export default function SaasMotionPage() {
   return <ServiceLandingPage service={{

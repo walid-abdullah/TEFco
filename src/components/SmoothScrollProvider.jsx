@@ -73,7 +73,7 @@ export default function SmoothScrollProvider({ children }) {
         if (targetEl) {
           e.preventDefault();
           instance.scrollTo(targetEl, {
-            offset: -80,
+            offset: -104,
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });

@@ -3,6 +3,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ChatWidget from "./ChatWidget";
+import PageBreadcrumbs from "./PageBreadcrumbs";
 import VideoModal from "./VideoModal";
 import FloatingDock from "./FloatingDock";
 import RaycastCommandPalette from "./RaycastCommandPalette";
@@ -22,6 +23,7 @@ export default function LayoutWrapper({ children, settings }) {
   return (
     <ThemeProvider>
       <SmoothScrollProvider>
+        <PageBreadcrumbs />
         <div className="sg-site" style={{ position: 'relative', minHeight: '100vh', width: '100%', overflowX: 'clip' }}>
           <GlobalGSAPTransition />
           <SignalMotion />

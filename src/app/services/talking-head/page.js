@@ -1,10 +1,11 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/services/talking-head' },
-  title: "Talking Head Editing | The Editly Foundry",
-  description: "Editorial talking-head videos that make expertise feel immediate and human.",
-};
+export const metadata = pageMeta({
+  title: "Talking Head Video Editing for Founders | Editly Foundry",
+  description: "Talking-head video editing for founders and educators. Pacing, captions and cutaways that keep people watching, for brands in the US, UK and Europe.",
+  path: "/services/talking-head",
+});
 
 export default function TalkingHeadPage() {
   return <ServiceLandingPage service={{

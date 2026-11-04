@@ -64,8 +64,9 @@ export default function ServicesHubPage() {
     <main className="sg-page">
       <section className="sg-phero hero-ink on-ink">
         <div className="container">
-          <span className="section-subtitle">Services</span>
-          <h1>Five formats. <span className="combination-font">One editing team.</span></h1>
+          <h1>
+          <span className="section-subtitle">Video editing services</span>
+          Five formats. <span className="combination-font">One editing team.</span></h1>
           <div className="sg-phero-foot">
             <p>Different goals need different cuts. Choose what you are making and we will handle the edit.</p>
           </div>

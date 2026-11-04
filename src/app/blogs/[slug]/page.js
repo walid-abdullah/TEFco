@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BLOGS_DATA, ORGANIZATION } from '@/lib/seoData';
+import { pageMeta } from '@/lib/pageMeta';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -11,16 +12,12 @@ export async function generateMetadata({ params }) {
     return { title: 'Article Not Found | The Editly Foundry Co.' };
   }
 
-  return {
-    title: `${article.title} | The Editly Foundry Co.`,
-    description: article.excerpt,
-    alternates: { canonical: `/blogs/${slug}` },
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      images: [{ url: article.thumbnail }]
-    }
-  };
+  return pageMeta({
+    title: article.seoTitle || article.title,
+    description: article.seoDescription,
+    path: `/blogs/${slug}`,
+    image: article.thumbnail,
+  });
 }
 
 export default async function BlogDetailPage({ params }) {

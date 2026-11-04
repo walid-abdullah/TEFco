@@ -103,8 +103,9 @@ export default function WorkGallery({ sanityProjects = [] }) {
     <main className="sg-page sg-work-page on-ink">
       <section className="sg-phero hero-ink on-ink">
         <div className="container">
-          <span className="section-subtitle">Our work</span>
-          <h1>Work made to <span className="combination-font">hold attention.</span></h1>
+          <h1>
+          <span className="section-subtitle">Video editing portfolio</span>
+          Work made to <span className="combination-font">hold attention.</span></h1>
           <div className="sg-phero-foot">
             <p>Reels, podcasts, talking-head films, motion graphics and paid creative we have edited.</p>
           </div>

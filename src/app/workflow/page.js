@@ -70,7 +70,16 @@ const expectations = [
 ];
 
 const WORKFLOW_VIDEO_URL = process.env.NEXT_PUBLIC_WORKFLOW_VIDEO_URL;
-const tools = ["Frame.io", "Google Drive", "Dropbox", "Slack", "WhatsApp", "Premiere Pro", "After Effects", "DaVinci Resolve"];
+const tools = [
+  { name: "Frame.io" },
+  { name: "Google Drive", logo: "google-drive" },
+  { name: "Dropbox", logo: "dropbox" },
+  { name: "Slack", logo: "slack" },
+  { name: "WhatsApp", logo: "whatsapp" },
+  { name: "Premiere Pro", logo: "premiere-pro" },
+  { name: "After Effects", logo: "after-effects" },
+  { name: "DaVinci Resolve", logo: "davinci-resolve" },
+];
 
 const faqs = [
   ["How fast is the first edit?", "Recurring edits typically receive a first cut within 24–48 hours, depending on the brief and footage volume."],
@@ -79,24 +88,27 @@ const faqs = [
 ];
 
 export default function WorkflowPage() {
-  const [activeStep, setActiveStep] = useState(0);
+  const [activeStep, setActiveStep] = useState(-1);
+  const currentStep = Math.max(activeStep, 0);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveStep(Number(entry.target.dataset.step));
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+    }, { rootMargin: "-130px 0px -70% 0px" });
     document.querySelectorAll(".sg-wf-step").forEach((step) => observer.observe(step));
     return () => observer.disconnect();
   }, []);
 
   return (
     <main className="sg-page">
-      <section className="sg-phero">
+      <section className="sg-phero sg-phero-cut">
+        <div className="sg-playcut" aria-hidden="true" />
         <div className="container">
-          <span className="section-subtitle">How we work</span>
-          <h1>From raw footage to <span className="combination-font">ready to post.</span></h1>
+          <h1>
+          <span className="section-subtitle">Our video editing process</span>
+          From raw footage to <span className="combination-font">ready to post.</span></h1>
           <div className="sg-phero-foot">
             <p>Five clear steps. You always know what is happening, who is doing it and what you get next.</p>
           </div>
@@ -109,12 +121,16 @@ export default function WorkflowPage() {
           <em>Raw to ready</em>
         </div>
         <ol className="sg-stages-cards">
-          {steps.map((step) => (
+          {steps.map((step, index) => (
             <li key={step.number}>
-              <a href={`#step-${step.number}`}>
-                <span>{step.number}</span>
-                <strong>{step.label}</strong>
-                <small>{step.timing}</small>
+              <a href={`#step-${step.number}`} className={`sg-key${activeStep === index ? " is-down" : ""}`} aria-current={activeStep === index ? "step" : undefined}>
+                <span className="sg-key-cap">
+                  <span className="sg-key-face">
+                    <span className="sg-key-num">{step.number}</span>
+                    <strong>{step.label}</strong>
+                    <small>{step.timing}</small>
+                  </span>
+                </span>
               </a>
             </li>
           ))}
@@ -125,11 +141,14 @@ export default function WorkflowPage() {
         <div className="container sg-wf-grid">
           <nav className="sg-wf-index" aria-label="Workflow steps">
             <span>The process</span>
-            {steps.map((step, index) => (
-              <a key={step.number} href={`#step-${step.number}`} className={activeStep === index ? "is-active" : ""}>
-                <b>{step.number}</b>{step.label}
-              </a>
-            ))}
+            <div className="sg-wf-rows" style={{ "--step": currentStep, "--rows": steps.length }}>
+              <i className="sg-wf-playhead" aria-hidden="true" />
+              {steps.map((step, index) => (
+                <a key={step.number} href={`#step-${step.number}`} className={currentStep === index ? "is-active" : ""}>
+                  <b>{step.number}</b>{step.label}
+                </a>
+              ))}
+            </div>
           </nav>
 
           <div className="sg-wf-steps">
@@ -168,7 +187,20 @@ export default function WorkflowPage() {
           <span className="section-subtitle">Tools we work in</span>
           <h2 className="sg-narrow">Everything stays in tools <span className="combination-font">you already know.</span></h2>
           <div className="sg-tools">
-            <ul>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            <ul className="sg-tool-keys">
+              {tools.map((tool) => (
+                <li key={tool.name} className={tool.logo ? undefined : "is-text"}>
+                  <span className="sg-key">
+                    <span className="sg-key-cap">
+                      <span className="sg-key-face">
+                        {tool.logo && <img src={`/Logo/tools/${tool.logo}.svg`} alt="" width="24" height="24" loading="lazy" />}
+                        <small>{tool.name}</small>
+                      </span>
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

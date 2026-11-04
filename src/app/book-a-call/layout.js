@@ -1,8 +1,10 @@
-export const metadata = {
-  title: "Book a Strategy Call | The Editly Foundry Co.",
-  description: "Book a short call with The Editly Foundry to plan your video production system.",
-  alternates: { canonical: '/book-a-call' },
-};
+import { pageMeta } from "@/lib/pageMeta";
+
+export const metadata = pageMeta({
+  title: "Book a Call With a Video Editing Agency | Editly Foundry",
+  description: "Pick a time to talk with founder Walid Abdullah. No commitment: we look at your videos and talk through what to do next.",
+  path: "/book-a-call",
+});
 
 export default function Layout({ children }) {
   return children;

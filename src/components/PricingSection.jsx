@@ -8,8 +8,9 @@ export default function PricingSection() {
     <>
       <section className="sg-price-stage is-page on-ink">
         <div className="container">
-          <span className="section-subtitle">Monthly packages. Pause or cancel anytime.</span>
-          <h1 className="sg-price-word">Pricing</h1>
+          <h1 className="sg-price-word">
+          <span className="section-subtitle">Video editing packages. Pause or cancel anytime.</span>
+          Pricing</h1>
           <div className="sg-price-cards" style={{ "--cards": pricingPlans.length + 1 }}>
             {pricingPlans.map((plan) => (
               <article className={`sg-price-card${plan.isPopular ? " is-popular" : ""}`} key={plan.id}>

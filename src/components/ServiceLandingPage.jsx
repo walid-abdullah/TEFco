@@ -1,21 +1,46 @@
 "use client";
 
 import Link from "next/link";
+import FAQSchema from "@/components/FAQSchema";
+import JsonLd from "@/components/JsonLd";
 import ServicePricing from "@/components/ServicePricing";
+import { SITE_URL } from "@/lib/site";
+import { useSitePath } from "@/lib/useSitePath";
 import WorkflowExplainerVideo from "@/components/WorkflowExplainerVideo";
 
-const CATEGORY_LABELS = (text = "") => text.charAt(0) + text.slice(1).toLowerCase();
+const AREA_SERVED = ["North America", "United Kingdom", "Europe", "South America"];
+const SEARCH_NAMES = {
+  "/services/reels-shorts": "Reels and Shorts Editing",
+  "/services/podcasts": "Podcast Editing",
+  "/services/talking-head": "Talking Head Video Editing",
+  "/services/ugc-ads": "UGC Ad Editing",
+  "/services/motion-graphics": "Motion Graphics",
+};
 
 export default function ServiceLandingPage({ service }) {
+  const pathname = useSitePath();
   const isPortrait = service.mediaMode === "portrait";
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SEARCH_NAMES[pathname] || service.serviceName,
+    serviceType: "Video editing",
+    description: service.description,
+    url: `${SITE_URL}${pathname}`,
+    areaServed: AREA_SERVED,
+    provider: { "@type": "Organization", name: "The Editly Foundry Co.", url: SITE_URL },
+  };
   const bookingHref = `/book-a-call?service=${encodeURIComponent(service.serviceName)}`;
 
   return (
     <main className="sg-page">
+      <JsonLd data={serviceLd} />
+      <FAQSchema faqs={service.faqs.map(([question, answer]) => ({ question, answer }))} />
       <section className="sg-phero hero-ink on-ink">
         <div className="container">
-          <span className="section-subtitle">{CATEGORY_LABELS(service.category)}</span>
-          <h1>{service.title}</h1>
+          <h1>
+          <span className="section-subtitle">{SEARCH_NAMES[pathname] || service.serviceName}</span>
+          {service.title}</h1>
           <div className="sg-phero-foot">
             <div>
               <p className="sg-phero-lead">{service.statement}</p>

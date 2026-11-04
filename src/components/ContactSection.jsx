@@ -104,7 +104,7 @@ export default function ContactSection() {
             <div className="founder-contact-card glass-card pop-hover" style={{ display: 'flex', flexDirection: 'column', gap: '15px', padding: '25px', border: '1px solid rgba(25, 118, 210, 0.4)', background: 'rgba(25, 118, 210, 0.03)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                 <div style={{ width: '60px', height: '60px', borderRadius: '50%', overflow: 'hidden', flexShrink: '0', border: '2px solid var(--accent-blue)' }}>
-                  <img src="/Picture/square.png" alt="Walid Abdullah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src="/Picture/square.jpg" alt="Walid Abdullah" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ flex: '1' }}>
                   <h4 style={{ margin: '0 0 5px 0', fontSize: '1.1rem', fontWeight: '700' }}>Walid Abdullah</h4>

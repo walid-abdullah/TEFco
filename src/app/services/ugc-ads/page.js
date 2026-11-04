@@ -1,10 +1,11 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/services/ugc-ads' },
-  title: "UGC Ads | The Editly Foundry",
-  description: "Performance-minded UGC ads that keep the human hook and sharpen the conversion path.",
-};
+export const metadata = pageMeta({
+  title: "UGC Ad Editing for Meta & TikTok | The Editly Foundry Co.",
+  description: "UGC video ad editing with hook variations ready to test on Meta and TikTok. Performance creative for brands in the US, UK and Europe.",
+  path: "/services/ugc-ads",
+});
 
 export default function UgcAdsPage() {
   return <ServiceLandingPage service={{

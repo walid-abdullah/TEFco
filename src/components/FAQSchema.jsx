@@ -1,3 +1,5 @@
+import JsonLd from "./JsonLd";
+
 export default function FAQSchema({ faqs = [], url }) {
   if (!faqs || faqs.length === 0) return null;
 
@@ -14,10 +16,5 @@ export default function FAQSchema({ faqs = [], url }) {
     }))
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-    />
-  );
+  return <JsonLd data={ld} />;
 }

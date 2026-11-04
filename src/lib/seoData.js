@@ -41,16 +41,7 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/Logo/the-editly-foundry-co-horizontal-color-on-white.svg`,
   phone: '+8801886755888',
   email: 'theeditlyfoundry@gmail.com',
-  areaServed: [
-    'United States',
-    'United Kingdom',
-    'Canada',
-    'Europe',
-    'North America',
-    'South America',
-    'Australia',
-    'Global'
-  ],
+  areaServed: ['North America', 'United Kingdom', 'Europe', 'South America'],
   address: {
     street: '47 Macdonough St',
     locality: 'Brooklyn',
@@ -58,20 +49,17 @@ export const ORGANIZATION = {
     postalCode: '11216',
     country: 'United States'
   },
+  founder: {
+    name: 'Walid Abdullah',
+    url: 'https://www.linkedin.com/in/walid-abdullah/'
+  },
   sameAs: [
-    'https://www.youtube.com/@editlyfoundry',
-    'https://www.instagram.com/editlyfoundry',
-    'https://www.linkedin.com/company/editly-foundry'
+    'https://www.linkedin.com/company/theeditly-foundry/',
+    'https://www.youtube.com/@TheEditlyFoundryCo',
+    'https://www.instagram.com/theeditly_foundry/',
+    'https://www.facebook.com/editly.foundry/'
   ]
 };
-
-export const BREADCRUMBS = [
-  { name: 'Home', url: '/' },
-  { name: 'Services', url: '/services' },
-  { name: 'Pricing', url: '/pricing' },
-  { name: 'Case Studies', url: '/case-studies' },
-  { name: 'Contact', url: '/contact' }
-];
 
 export const SERVICE_FAQS = {
   'reels-shorts': [
@@ -159,6 +147,7 @@ export const SERVICE_FAQS = {
 export const BLOGS_DATA = [
   {
     slug: '3-second-hooks-that-stop-the-scroll',
+    seoDescription: "The first 3 seconds decide if a Reel, Short or TikTok gets watched. Here is the pattern-interrupt framework we use in our short-form edits.",
     title: '3-Second Hooks That Stop the Scroll: The Retention Playbook',
     category: 'Short-Form Strategy',
     readTime: '6 min read',
@@ -179,6 +168,7 @@ export const BLOGS_DATA = [
   },
   {
     slug: 'repurposing-podcast-clips-for-maximum-reach',
+    seoDescription: "How to turn one podcast interview into short clips for every feed: finding the best moments, editing multi-cam angles and publishing across platforms.",
     title: 'How to Repurpose 1 Podcast Episode into 15 Viral Micro-Clips',
     category: 'Content Repurposing',
     readTime: '7 min read',
@@ -199,6 +189,8 @@ export const BLOGS_DATA = [
   },
   {
     slug: 'high-converting-motion-graphics-demos',
+    seoDescription: "How we turn complex software into clear SaaS demo videos, with smooth cursor motion, UI mockups and highlighted value propositions.",
+    seoTitle: "High-Converting SaaS Demo Videos: How We Edit Them",
     title: 'High-Converting SaaS Demos: Engineered Motion That Sells Software',
     category: 'Product Motion',
     readTime: '5 min read',
@@ -218,6 +210,7 @@ export const BLOGS_DATA = [
   },
   {
     slug: 'the-cinematic-color-grading-checklist',
+    seoDescription: "A color grading checklist for DaVinci Resolve: color spaces, skin-tone isolation, contrast curves and export color management for a filmic look.",
     title: 'The Cinematic Color Grading Checklist: From Log to Luxury 4K',
     category: 'Post-Production',
     readTime: '8 min read',
@@ -237,6 +230,8 @@ export const BLOGS_DATA = [
   },
   {
     slug: 'scaling-video-production-with-dedicated-retainers',
+    seoDescription: "Juggling freelancers causes bottlenecks and uneven quality. See how a dedicated editing team on a monthly retainer gives you predictable output.",
+    seoTitle: "Why Brands Are Replacing Freelancers With Editing Retainers",
     title: 'Why Top Creators & B2B Brands Are Ditching Freelancers for Agency Retainers',
     category: 'Agency Insights',
     readTime: '6 min read',

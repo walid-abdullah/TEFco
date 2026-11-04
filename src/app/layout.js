@@ -8,7 +8,7 @@ import { client, urlFor } from '@/sanity/client';
 import { SITE_URL } from '@/lib/site';
 
 
-import { KEYWORDS, GLOBAL_META, ORGANIZATION, BREADCRUMBS } from '@/lib/seoData';
+import { KEYWORDS, GLOBAL_META, ORGANIZATION } from '@/lib/seoData';
 
 // A CMS outage must degrade to defaults, never take the whole site down.
 async function fetchOrNull(query) {
@@ -67,18 +67,17 @@ export default async function RootLayout({ children }) {
     logo: ORGANIZATION.logo,
     email: ORGANIZATION.email,
     telephone: ORGANIZATION.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: ORGANIZATION.address.street,
+      addressLocality: ORGANIZATION.address.locality,
+      addressRegion: ORGANIZATION.address.region,
+      postalCode: ORGANIZATION.address.postalCode,
+      addressCountry: 'US'
+    },
+    areaServed: ORGANIZATION.areaServed,
+    founder: { '@type': 'Person', name: ORGANIZATION.founder.name, sameAs: ORGANIZATION.founder.url },
     sameAs: ORGANIZATION.sameAs
-  };
-
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: BREADCRUMBS.map((b, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: b.name,
-      item: `${ORGANIZATION.url}${b.url}`
-    }))
   };
 
   const websiteLd = {
@@ -97,10 +96,9 @@ export default async function RootLayout({ children }) {
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
         <meta name="google-site-verification" content="397bc2b4bbbb7f90" />
 
-        {/* Organization / Breadcrumb / Website structured data */}
+        {/* Organization and website structured data. Breadcrumbs are per page, in LayoutWrapper. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       </head>
       <body>
         {settings?.primaryColor && (

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { BLOGS_DATA } from '@/lib/seoData';
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  alternates: { canonical: '/blogs' },
-  title: "Insights & Video Strategy Articles | The Editly Foundry Co.",
-  description: "Deep dives into short-form retention engineering, podcast repurposing, SaaS motion graphics, and cinematic video post-production.",
-};
+export const metadata = pageMeta({
+  title: "Video Editing & Content Strategy Blog | Editly Foundry",
+  description: "Practical guides on short-form retention, podcast repurposing, SaaS motion graphics and color grading, from the team at The Editly Foundry Co.",
+  path: "/blogs",
+});
 
 export default function BlogsPage() {
   return (
@@ -19,8 +20,9 @@ export default function BlogsPage() {
         
         {/* Page Header */}
         <div className="hero-white sg-page-hero">
-          <span className="section-subtitle">Insights & Playbooks</span>
           <h1 className="section-title" style={{ fontSize: '3.2rem', marginBottom: '16px' }}>
+          <span className="section-subtitle">Video editing insights and playbooks</span>
+          
             Mastering <span className="combination-font">Content & Video ROI</span>
           </h1>
           <p className="section-description" style={{ color: 'var(--text-secondary)', fontSize: '1.15rem' }}>

@@ -1,29 +1,10 @@
-import { SITE_URL as siteUrl } from "@/lib/site";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata = {
-  title: "Video Editing Services | The Editly Foundry",
-  description:
-    "Explore video editing, podcast post-production, short-form content, YouTube editing, UGC ads, and SaaS motion design from The Editly Foundry.",
-  keywords: [
-    "video editing services",
-    "short-form video editing",
-    "podcast editing",
-    "YouTube video editing",
-    "UGC video ads",
-    "SaaS motion design",
-  ],
-  alternates: {
-    canonical: "/services",
-  },
-  openGraph: {
-    title: "Video Editing Services | The Editly Foundry",
-    description:
-      "Focused post-production for founders, creators, SaaS teams, and ambitious brands.",
-    url: `${siteUrl}/services`,
-    type: "website",
-    siteName: "The Editly Foundry Co.",
-  },
-};
+export const metadata = pageMeta({
+  title: "Video Editing Services: Reels, Podcasts, Ads | Editly Foundry",
+  description: "Professional video editing services for brands in the US, UK and Europe: reels and shorts, podcasts, talking-head videos, UGC ads and motion graphics.",
+  path: "/services",
+});
 
 export default function ServicesLayout({ children }) {
   return children;

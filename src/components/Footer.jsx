@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSitePath } from '@/lib/useSitePath';
 import BrandLogo from './BrandLogo';
 
 const EMAIL = 'theeditlyfoundry@gmail.com';
@@ -160,10 +160,19 @@ function LogoFooter() {
       <div className="sg-footer-main">
         <FullFooter />
         <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-          <filter id="sg-streak" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="64 3" /></filter>
+          <filter id="sg-streak" x="-20%" y="-5%" width="140%" height="110%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.085" numOctaves="2" seed="7" />
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 0 0 0.5  0 0 0 0 1" result="bands" />
+            <feDisplacementMap in="SourceGraphic" in2="bands" scale="130" xChannelSelector="R" yChannelSelector="B" />
+            <feGaussianBlur stdDeviation="26 1.1" />
+          </filter>
         </svg>
         <div className="sg-wordmark" aria-hidden="true">
+          <BrandLogo variant="color-on-dark" alt="" className="sg-wordmark-halo" />
           <BrandLogo variant="color-on-dark" alt="" />
+          <i className="sg-wordmark-glass is-soft" />
+          <i className="sg-wordmark-glass is-mid" />
+          <i className="sg-wordmark-glass is-deep" />
           <BrandLogo variant="color-on-dark" alt="" className="sg-wordmark-streak" />
         </div>
       </div>
@@ -242,7 +251,7 @@ function LineFooter({ line, isLight, pathname }) {
 }
 
 export default function Footer() {
-  const pathname = usePathname();
+  const pathname = useSitePath();
   const { style, copy, word, line, isLight } = footerFor(pathname);
 
   return (

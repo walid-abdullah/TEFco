@@ -7,6 +7,21 @@ import CalendlyEmbed from '@/components/CalendlyEmbed';
 import LogoMarquee from '@/components/LogoMarquee';
 import { useClientLogos } from '@/lib/useClientLogos';
 
+// Also shown before the browser reads the address, so search engines see the heading and copy.
+function BookIntro({ scope, children }) {
+  return (
+    <>
+      <div className="sg-book-rays" aria-hidden="true" />
+      <div className="container">
+        <span className="section-subtitle">{scope ? `About ${scope}` : 'Talk to the founder'}</span>
+        <h1>Let&apos;s talk about<br />your next video.</h1>
+        <p>Pick a time on Walid Abdullah&apos;s calendar. We will look at your videos and talk through what to do next.</p>
+        {children}
+      </div>
+    </>
+  );
+}
+
 function BookACallPageContent() {
   const logos = useClientLogos();
   const searchParams = useSearchParams();
@@ -106,11 +121,7 @@ function BookACallPageContent() {
   return (
     <main className="sg-book on-ink">
       <section className="sg-book-hero">
-        <div className="sg-book-rays" aria-hidden="true" />
-        <div className="container">
-          <span className="section-subtitle">{scope ? `About ${scope}` : 'Talk to the founder'}</span>
-          <h1>Let&apos;s talk about<br />your next video.</h1>
-          <p>Pick a time on Walid Abdullah&apos;s calendar. We will look at your videos and talk through what to do next.</p>
+        <BookIntro scope={scope}>
           <div className="sg-book-actions">
             <a href="#calendar" className="sg-book-cta">Pick a time <span aria-hidden="true">↓</span></a>
             <button type="button" className="sg-link" aria-expanded={showBriefForm} onClick={() => setShowBriefForm(!showBriefForm)}>
@@ -142,8 +153,7 @@ function BookACallPageContent() {
               )}
             </div>
           )}
-
-        </div>
+        </BookIntro>
         <div className="sg-book-logos" aria-label="Selected clients"><LogoMarquee logos={logos} /></div>
       </section>
 
@@ -165,7 +175,7 @@ function BookACallPageContent() {
 
 export default function BookACallPage() {
   return (
-    <Suspense fallback={<main className="sg-book on-ink" />}>
+    <Suspense fallback={<main className="sg-book on-ink"><section className="sg-book-hero"><BookIntro /></section></main>}>
       <BookACallPageContent />
     </Suspense>
   );
