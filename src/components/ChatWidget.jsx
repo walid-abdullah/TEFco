@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "editly-chat";
-const WELCOME = "Hi! Ask me anything about our editing, prices or process, in English, বাংলা or Español.";
+const WELCOME = "Hi! Ask me anything about our editing, prices or process, in English or Español.";
 const FALLBACK = "I can't answer right now. Please reach us on WhatsApp at +880 1886 755 888 or at theeditlyfoundry@gmail.com.";
-const SUGGESTIONS = ["What are your prices?", "ভিডিও এডিট করতে কত সময় লাগে?", "Quiero reservar una reunión"];
+const SUGGESTIONS = ["What are your prices?", "How long does an edit take?", "Quiero reservar una reunión"];
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -87,7 +87,7 @@ export default function ChatWidget() {
             <img src="/Logo/editly-icon-tile-lilac.svg" alt="" width="38" height="38" className="sg-chat-mark" />
             <div>
               <strong>Editly assistant</strong>
-              <span>AI · English, বাংলা, Español</span>
+              <span>AI · English, Español</span>
             </div>
             <button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button>
           </div>

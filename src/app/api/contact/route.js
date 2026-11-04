@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 import { clip, escapeFields, escapeHtml, isEmail, isRateLimited, safeUrl } from '@/lib/requestSafety';
-import { sendWhatsAppText } from '@/lib/whatsapp';
+import { sendWhatsAppTemplate, sendWhatsAppText } from '@/lib/whatsapp';
 import { SITE_URL } from '@/lib/site';
 
 export async function POST(request) {
@@ -44,18 +44,19 @@ export async function POST(request) {
     // 1. INSTANT DUAL WHATSAPP DISPATCH (Founder Alert + Client Confirmation)
     if (process.env.WHATSAPP_API_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID) {
       const founderAlertPhone = '8801886755888';
-      const founderLeadMsg = `*NEW PROJECT INQUIRY — THE EDITLY FOUNDRY CO.*\n\n` +
-        `Client Name: ${rawName}\n` +
-        `Email: ${raw.email || 'N/A'}\n` +
-        `WhatsApp: ${raw.whatsapp || raw.phone || 'N/A'}\n` +
-        `Budget: ${raw.budget || 'N/A'}\n` +
-        `Service: ${raw.service || raw.needs || 'N/A'}\n` +
-        `Channel / Brand: ${raw.channelLink || 'N/A'}\n` +
-        (raw.message ? `Details: ${raw.message}\n\n` : '\n') +
-        `Direct WhatsApp Client Link:\nhttps://wa.me/${formattedPhone}`;
 
-      // A. Send Full Lead Alert to Founder
-      delivered.whatsapp = await sendWhatsAppText(founderAlertPhone, founderLeadMsg);
+      // A. Send Full Lead Alert to Founder. It must be a template: plain text is dropped
+      // unless the founder wrote to this number in the last 24 hours.
+      delivered.whatsapp = await sendWhatsAppTemplate(founderAlertPhone, 'new_lead_alert', [
+        [rawName],
+        [raw.email],
+        [raw.whatsapp || raw.phone],
+        [raw.budget],
+        [raw.service || raw.needs],
+        [raw.channelLink, 120],
+        [raw.message, 300],
+        [formattedPhone && `https://wa.me/${formattedPhone}`],
+      ]);
 
       // B. Send Client Instant Confirmation Message
       if (formattedPhone) {

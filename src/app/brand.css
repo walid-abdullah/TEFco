@@ -1043,7 +1043,7 @@ main .sg-ab-team h3 { margin: 0; font-size: 1.25rem; color: var(--ink); }
   .sg-stat-row div + div { padding-left: 10px; }
 }
 
-.sg-sv-work > a { display: block; color: inherit; text-decoration: none; }
+.sg-sv-work > a, .sg-sv-work > button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 
 /* The Awliaa AI chat button sits at bottom right on allowed domains. Ours moves up so both stay reachable. */
 
@@ -1085,7 +1085,7 @@ main .sg-ab-team h3 { margin: 0; font-size: 1.25rem; color: var(--ink); }
   cursor: pointer;
 }
 html[data-theme] .workflow-video-play span { color: #FFFFFF !important; margin: 0; padding: 0; }
-.sg-work-card:hover .sg-play, .sg-vcard button:hover .sg-play, .sg-sv-work > a:hover .sg-play, html[data-theme] .workflow-video-play:hover { background: var(--iris-deep) !important; }
+.sg-work-card:hover .sg-play, .sg-vcard button:hover .sg-play, .sg-sv-work > a:hover .sg-play, .sg-sv-work > button:hover .sg-play, html[data-theme] .workflow-video-play:hover { background: var(--iris-deep) !important; }
 
 /* About video: a contained frame, not a wall-sized face */
 .sg-ab-video .workflow-explainer { max-width: 960px; margin: 0 auto !important; padding: 0 !important; background: none !important; }
@@ -1596,3 +1596,11 @@ html[data-theme] body .sg-site .sg-tool-keys .sg-key-face { gap: 7px; padding: 6
 @media (max-width: 960px) {
   html[data-theme] body .sg-site .sg-phero, html[data-theme] body .sg-site .sg-price-stage.is-page { padding-top: 116px !important; }
 }
+
+/* ---------- Legal documents ---------- */
+.sg-legal-doc > * + * { margin-top: 14px; }
+html[data-theme] .sg-legal-doc h2 { margin-top: 40px; margin-bottom: 0; font-size: 1.45rem !important; line-height: 1.25 !important; color: var(--ink); }
+.sg-legal-doc ul { padding-left: 20px; }
+.sg-legal-doc li + li { margin-top: 8px; }
+.sg-legal-doc a { color: var(--iris); }
+.sg-legal-doc strong { color: var(--ink); font-weight: 600; }

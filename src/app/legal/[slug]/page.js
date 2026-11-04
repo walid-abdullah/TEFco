@@ -2,23 +2,22 @@ import { client } from '@/sanity/client';
 import { notFound } from 'next/navigation';
 import { PortableText } from '@portabletext/react';
 import { urlFor } from '@/sanity/image';
+import PrivacyPolicy from '@/data/PrivacyPolicy';
+import { pageMeta } from '@/lib/pageMeta';
+
+const FALLBACK_TITLES = { 'privacy-policy': 'Privacy Policy', privacy: 'Privacy Policy', terms: 'Terms of Service', 'terms-of-service': 'Terms of Service' };
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const query = `*[_type == "legalPage" && slug.current == $slug][0]`;
-  const page = await client.fetch(query, { slug });
+  const page = await client.fetch(`*[_type == "legalPage" && slug.current == $slug][0]{ title }`, { slug }).catch(() => null);
+  const title = page?.title || FALLBACK_TITLES[slug];
+  if (!title) return { title: 'Page Not Found' };
 
-  if (!page) {
-    const fallbackTitle = { 'privacy-policy': 'Privacy Policy', privacy: 'Privacy Policy', terms: 'Terms of Service', 'terms-of-service': 'Terms of Service' }[slug];
-    return fallbackTitle
-      ? { title: `${fallbackTitle} | The Editly Foundry Co.`, alternates: { canonical: `/legal/${slug}` } }
-      : { title: 'Page Not Found' };
-  }
-
-  return {
-    title: `${page.title} | The Editly Foundry Co.`,
-    alternates: { canonical: `/legal/${slug}` },
-  };
+  return pageMeta({
+    title: `${title} | The Editly Foundry Co.`,
+    description: `Read the ${title} of The Editly Foundry Co., the video editing agency for brands and founders in North America, the UK and Europe.`,
+    path: `/legal/${slug}`,
+  });
 }
 
 // Custom components for rendering PortableText
@@ -82,7 +81,7 @@ export default async function LegalPage({ params }) {
       page = {
         title: 'Privacy Policy',
         isDefault: true,
-        defaultContent: `The Editly Foundry Co. respects your privacy. We strictly hold all client raw video footage, branding assets, and project files under professional Non-Disclosure Agreements (NDAs). We never sell or share your contact or media data with any third parties. All lead details submitted via our website are strictly used for project communication and meeting scheduling.`
+        Body: PrivacyPolicy,
       };
     } else if (slug === 'terms-of-service' || slug === 'terms') {
       page = {
@@ -108,7 +107,7 @@ export default async function LegalPage({ params }) {
       <section className="legal-content section-padding" style={{ background: 'var(--bg-primary)' }}>
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto', color: 'var(--text-secondary)', lineHeight: '1.8' }}>
           {page.isDefault ? (
-            <p style={{ fontSize: '1.1rem' }}>{page.defaultContent}</p>
+            page.Body ? <page.Body /> : <p style={{ fontSize: '1.1rem' }}>{page.defaultContent}</p>
           ) : (
             <PortableText value={page.content} components={portableTextComponents} />
           )}

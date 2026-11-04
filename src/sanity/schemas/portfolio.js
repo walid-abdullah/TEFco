@@ -18,6 +18,7 @@ export default {
     {
       name: 'category',
       title: 'Category',
+      description: 'The video also appears on the page for this service.',
       type: 'string',
       options: {
         list: [
@@ -25,7 +26,7 @@ export default {
           { title: 'Talking head', value: 'talking-head' },
           { title: 'Reels & Shorts', value: 'reels' },
           { title: 'Motion graphics', value: 'saas' },
-          { title: 'Promo & Ads', value: 'promo' },
+          { title: 'UGC Ads & Promo', value: 'promo' },
         ],
       },
       validation: (Rule) => Rule.required(),

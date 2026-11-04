@@ -16,8 +16,6 @@ export default {
     { name: 'favicon', title: 'Favicon', type: 'image', group: 'general' },
 
     // BRANDING
-    { name: 'primaryColor', title: 'Primary Color (Hex)', type: 'string', description: 'e.g., #1976D2', group: 'branding' },
-    { name: 'accentColor', title: 'Accent Color (Hex)', type: 'string', description: 'e.g., #F2994A', group: 'branding' },
     {
       name: 'animationSpeed',
       title: 'Animation Speed',
@@ -93,8 +91,6 @@ export default {
   ],
   initialValue: {
     siteName: 'The Editly Foundry Co.',
-    primaryColor: '#1976D2',
-    accentColor: '#F2994A',
     animationSpeed: '0.8s',
     seoTitle: 'The Editly Foundry Co. | Premium Video Editing Agency',
     seoDescription: 'The Editly Foundry Co. is a premiere video editing agency specializing in Reels, Podcasts, Talking Head, UGC Ads, and SaaS Animations.',

@@ -50,6 +50,7 @@ const socials = [
   { href: 'https://www.facebook.com/editly.foundry/', label: 'Facebook', icon: 'fa-brands fa-facebook-f' },
   { href: 'https://www.instagram.com/theeditly_foundry/', label: 'Instagram', icon: 'fa-brands fa-instagram' },
   { href: 'https://www.linkedin.com/in/walid-abdullah/', label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+  { href: 'https://www.youtube.com/@TheEditlyFoundryCo', label: 'YouTube', icon: 'fa-brands fa-youtube' },
   { href: 'https://wa.me/8801886755888', label: 'WhatsApp', icon: 'fa-brands fa-whatsapp' },
 ];
 

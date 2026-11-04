@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import FAQSchema from "@/components/FAQSchema";
 import JsonLd from "@/components/JsonLd";
+import ProjectPlayer from "@/components/ProjectPlayer";
 import ServicePricing from "@/components/ServicePricing";
 import { SITE_URL } from "@/lib/site";
 import { useSitePath } from "@/lib/useSitePath";
@@ -17,8 +19,9 @@ const SEARCH_NAMES = {
   "/services/motion-graphics": "Motion Graphics",
 };
 
-export default function ServiceLandingPage({ service }) {
+export default function ServiceLandingPage({ service, work = [] }) {
   const pathname = useSitePath();
+  const [selectedVideo, setSelectedVideo] = useState(null);
   const isPortrait = service.mediaMode === "portrait";
   const serviceLd = {
     "@context": "https://schema.org",
@@ -84,7 +87,17 @@ export default function ServiceLandingPage({ service }) {
             <Link href="/work" className="sg-link">All work <span aria-hidden="true">→</span></Link>
           </div>
           <div className={`sg-sv-work${isPortrait ? " is-portrait" : ""}`}>
-            {service.portfolio.map((item) => (
+            {work.map((item) => (
+              <button type="button" key={item.id} onClick={() => setSelectedVideo(item)} aria-label={`Watch ${item.title}`} data-rise>
+                <div className="sg-sv-work-media" style={{ backgroundImage: `url(${item.image})`, aspectRatio: item.ratio }}>
+                  <span className="sg-play" aria-hidden="true">▶</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.client}</p>
+              </button>
+            ))}
+            {/* Samples hold the place until this service has its own videos in Sanity. */}
+            {work.length === 0 && service.portfolio.map((item) => (
               <Link href="/work" key={item.title} data-rise>
                 <div className="sg-sv-work-media" style={{ backgroundImage: `url(${item.image})` }}>
                   <span className="sg-play" aria-hidden="true">▶</span>
@@ -157,6 +170,7 @@ export default function ServiceLandingPage({ service }) {
           </div>
         </div>
       </section>
+      {selectedVideo && <ProjectPlayer project={selectedVideo} onClose={() => setSelectedVideo(null)} />}
     </main>
   );
 }

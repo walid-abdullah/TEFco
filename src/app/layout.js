@@ -101,15 +101,6 @@ export default async function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
       </head>
       <body>
-        {settings?.primaryColor && (
-          <style dangerouslySetInnerHTML={{__html: `
-            :root {
-              --primary: ${settings.primaryColor};
-              --accent-blue: ${settings.primaryColor};
-              --accent-orange: ${settings.accentColor || '#F2994A'};
-            }
-          `}} />
-        )}
         <PromoBanner banner={bannerSettings} />
         <ClientScripts />
         <LayoutWrapper settings={settings}>{children}</LayoutWrapper>

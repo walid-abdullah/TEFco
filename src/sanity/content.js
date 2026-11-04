@@ -1,5 +1,5 @@
 import { clientLogos } from "@/data/clientLogos";
-import { urlFor } from "./client";
+import { client, urlFor } from "./client";
 
 const LOGO_HEIGHT = 96;
 const WORK_IMAGE_WIDTH = 1200;
@@ -33,6 +33,21 @@ export function toWorkProject(doc) {
     ratio: isPortrait ? "9 / 16" : "16 / 9",
     image: doc.thumbnail?.asset ? urlFor(doc.thumbnail).width(WORK_IMAGE_WIDTH).auto("format").url() : youtubeThumbnail(doc.videoUrl),
   };
+}
+
+// The videos for one service page, newest order first. Empty when Sanity is out of reach.
+export async function fetchServiceWork(category) {
+  const categories = [category, ...Object.keys(CATEGORY_ALIASES).filter((old) => CATEGORY_ALIASES[old] === category)];
+  try {
+    const docs = await client.fetch(
+      `*[_type == "portfolio" && ${HAS_VIDEO} && category in $categories] | order(order asc, _createdAt desc) { ${WORK_FIELDS} }`,
+      { categories }
+    );
+    return docs.map(toWorkProject);
+  } catch (error) {
+    console.error("Service work fetch failed:", error);
+    return [];
+  }
 }
 
 // Logos prepared in the code come first. Logos added in Sanity join them, unless the name already exists.

@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { useMemo, useState } from "react";
 import ServiceEnquiry from "@/components/ServiceEnquiry";
-import { getEmbedUrl } from "@/lib/videoEmbed";
+import ProjectPlayer from "@/components/ProjectPlayer";
 
 // Sample projects, shown only for a format with no real videos in Sanity yet.
 const sampleProjects = [
@@ -60,21 +59,6 @@ function WorkCard({ project, onOpen }) {
 }
 
 // Only the video, at its true shape, sized to fit the screen.
-function VideoPlayer({ project, onClose }) {
-  const embedUrl = getEmbedUrl(project.videoUrl);
-  const isPortrait = project.ratio === "9 / 16";
-  return createPortal(
-    <div className="sg-player" role="dialog" aria-modal="true" aria-label={project.title} onClick={onClose}>
-      <button type="button" className="sg-player-close" onClick={onClose} aria-label="Close video">×</button>
-      <div className={`sg-player-frame${isPortrait ? " is-portrait" : ""}`} onClick={(event) => event.stopPropagation()}>
-        {embedUrl && <iframe src={embedUrl} title={project.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
-        {!embedUrl && project.videoUrl && <video src={project.videoUrl} poster={project.image} controls autoPlay playsInline />}
-        {!project.videoUrl && <img src={project.image} alt={project.title} />}
-      </div>
-    </div>,
-    document.body
-  );
-}
 
 export default function WorkGallery({ sanityProjects = [] }) {
   const [activeFilter, setActiveFilter] = useState("podcast");
@@ -86,18 +70,6 @@ export default function WorkGallery({ sanityProjects = [] }) {
   }, [activeFilter, sanityProjects]);
   const visibleProjects = matchingProjects.slice(0, visibleCount);
   const matchingProjectCount = matchingProjects.length;
-  useEffect(() => {
-    if (!selectedProject) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSelectedProject(null);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject]);
 
   return (
     <main className="sg-page sg-work-page on-ink">
@@ -132,7 +104,7 @@ export default function WorkGallery({ sanityProjects = [] }) {
 
       <ServiceEnquiry service={filters.find((filter) => filter.id === activeFilter).service} />
 
-      {selectedProject && <VideoPlayer project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      {selectedProject && <ProjectPlayer project={selectedProject} onClose={() => setSelectedProject(null)} />}
     </main>
   );
 }

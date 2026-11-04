@@ -1,4 +1,5 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { fetchServiceWork } from "@/sanity/content";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta({
@@ -7,8 +8,13 @@ export const metadata = pageMeta({
   path: "/services/ugc-ads",
 });
 
-export default function UgcAdsPage() {
-  return <ServiceLandingPage service={{
+// New videos from Sanity appear within a minute.
+export const revalidate = 60;
+
+export default async function UgcAdsPage() {
+  const work = await fetchServiceWork("promo");
+
+  return <ServiceLandingPage work={work} service={{
     serviceName: "UGC Ads",
     category: "PERFORMANCE CREATIVE", number: "04", signal: "RESPONSE / 00:24",
     videoUrl: process.env.NEXT_PUBLIC_UGC_VIDEO_URL || process.env.NEXT_PUBLIC_SERVICE_INTRO_VIDEO_URL || "",

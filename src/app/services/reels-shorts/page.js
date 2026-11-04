@@ -1,4 +1,5 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { fetchServiceWork } from "@/sanity/content";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta({
@@ -7,8 +8,13 @@ export const metadata = pageMeta({
   path: "/services/reels-shorts",
 });
 
-export default function ReelsShortsPage() {
-  return <ServiceLandingPage service={{
+// New videos from Sanity appear within a minute.
+export const revalidate = 60;
+
+export default async function ReelsShortsPage() {
+  const work = await fetchServiceWork("reels");
+
+  return <ServiceLandingPage work={work} service={{
     serviceName: "Reels & Shorts",
     category: "SHORT-FORM SYSTEMS", number: "01", signal: "RETENTION / 00:09",
     videoUrl: process.env.NEXT_PUBLIC_REELS_VIDEO_URL || process.env.NEXT_PUBLIC_SERVICE_INTRO_VIDEO_URL || "",

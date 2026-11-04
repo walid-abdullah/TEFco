@@ -1,4 +1,5 @@
 import ServiceLandingPage from "@/components/ServiceLandingPage";
+import { fetchServiceWork } from "@/sanity/content";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta({
@@ -7,8 +8,13 @@ export const metadata = pageMeta({
   path: "/services/podcasts",
 });
 
-export default function PodcastsPage() {
-  return <ServiceLandingPage service={{
+// New videos from Sanity appear within a minute.
+export const revalidate = 60;
+
+export default async function PodcastsPage() {
+  const work = await fetchServiceWork("podcast");
+
+  return <ServiceLandingPage work={work} service={{
     serviceName: "Podcast",
     category: "PODCAST EDITING", number: "02", signal: "CONVERSATION / 42:18",
     videoUrl: process.env.NEXT_PUBLIC_PODCAST_VIDEO_URL || process.env.NEXT_PUBLIC_SERVICE_INTRO_VIDEO_URL || "",
