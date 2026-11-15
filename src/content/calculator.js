@@ -1,54 +1,32 @@
+// Prices are not set here. The calculator reads them from the Prices document, so one change in the
+// Admin updates the pricing page, the service pages and this calculator together.
 export const calculatorDefaults = {
   "seo": {
     "title": "Video Editing Cost Calculator | The Editly Foundry Co.",
-    "description": "Estimate what video editing costs each month and compare it with hiring in-house. Choose your formats and volume to see the number."
+    "description": "Choose the reels, podcast episodes, long-form videos, UGC ads and motion graphics you need and see the price, based on our published rates."
   },
   "hero": {
-    "eyebrow": "Video editing cost calculator",
-    "title": "Calculate Your Video Output &",
-    "accent": "Annual Savings",
-    "text": "See exactly how much you save with The Editly Foundry Co.'s dedicated post-production pod compared to hiring full-time in-house editors."
+    "eyebrow": "Cost calculator",
+    "title": "Price your",
+    "accent": "month of video.",
+    "text": "Choose what you need. The total uses the same rates as our pricing page, and bulk discounts apply on their own."
   },
-  "prices": {
-    "shortFormPrice": 30,
-    "podcastPrice": 200,
-    "motionPrice": 500,
-    "ugcPrice": 30,
-    "monthlyDiscountPercent": 25,
-    "expressFee": 600,
-    "motionLeadFee": 350,
-    "inHouseTeamCost": 11500
+  "services": {
+    "title": "What do you need?",
+    "reelsAndShorts": { "name": "Reels & Shorts", "unit": "reels" },
+    "ugcAds": { "name": "UGC ads", "unit": "ads" },
+    "talkingHead": { "name": "Long-form videos, 5–10 min", "unit": "videos" },
+    "podcast": { "name": "Podcast episodes", "unit": "episodes" },
+    "motionGraphics": { "name": "Motion graphics, up to 2 min", "unit": "videos" },
+    "podcastReels": "Cut 5–7 reels from each episode"
   },
-  "labels": {
-    "videosQuestion": "Estimated Monthly Videos Needed:",
-    "videosUnit": "Videos/mo",
-    "sliderLow": "4 videos (Starter)",
-    "sliderMid": "15 videos (Growth Scale)",
-    "sliderHigh": "45 videos (Dominance)",
-    "formatsQuestion": "Select Video Formats Required:",
-    "shortFormName": "Short-Form Reels / TikToks",
-    "podcastName": "YouTube Podcasts / Long-Form",
-    "motionName": "Motion Graphics",
-    "ugcName": "High-Converting UGC & VSL Ads",
-    "speedQuestion": "Turnaround Speed:",
-    "standardOption": "48h Standard",
-    "expressOption": "⚡ 24h Express",
-    "motionQuestion": "3D & Motion FX Lead:",
-    "motionOn": "Motion Lead Included",
-    "motionOff": "Standard Cut Only"
-  },
-  "result": {
-    "badge": "Guaranteed 24–48h Turnaround",
-    "priceLabel": "Estimated Foundry Retainer:",
-    "inHouseLabel": "Traditional In-House Team:",
-    "usLabel": "The Editly Foundry Co.:",
-    "savingsLabel": "Your Annual Savings",
-    "included": [
-      "Dedicated Senior Video Editor + Motion Lead",
-      "Unlimited Revisions until 100% satisfied",
-      "Pause or cancel retainer anytime"
-    ],
-    "primaryButton": "Lock This Retainer Rate ➔",
-    "secondaryButton": "Send Custom Scope Brief"
+  "summary": {
+    "title": "Your estimate",
+    "empty": "Add a video on the left to see the price.",
+    "totalLabel": "Total",
+    "planText": "Publishing every month? The {plan} plan covers all of this for {price} a month.",
+    "note": "This is an estimate. We confirm the final price with you before any work starts.",
+    "primaryButton": "Book a call",
+    "secondaryButton": "See all prices"
   }
 };

@@ -6,5 +6,6 @@ export function generateMetadata() {
 }
 
 export default async function Page() {
-  return <CalculatorClient content={await getContent("pageCalculator")} />;
+  const [content, prices] = await Promise.all([getContent("pageCalculator"), getContent("pricesContent")]);
+  return <CalculatorClient content={content} prices={prices} />;
 }

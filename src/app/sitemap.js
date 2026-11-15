@@ -28,11 +28,17 @@ const PAGES = [
   ['/legal/privacy-policy', 0.2],
 ];
 
+// Only articles carry a date: it is the one the Admin shows, so Google is never told a page changed when it did not.
+const published = (text) => {
+  const date = new Date(text);
+  return Number.isNaN(date.getTime()) ? {} : { lastModified: date };
+};
+
 export default async function sitemap() {
   const [blogs, studies] = await Promise.all([fetchBlogs(), fetchCaseStudies()]);
   return [
     ...PAGES.map(([path, priority]) => ({ url: `${SITE_URL}${path}`, priority })),
     ...studies.map((study) => ({ url: `${SITE_URL}/case-studies/${study.slug}`, priority: 0.75 })),
-    ...blogs.map((blog) => ({ url: `${SITE_URL}/blogs/${blog.slug}`, priority: 0.7 })),
+    ...blogs.map((blog) => ({ url: `${SITE_URL}/blogs/${blog.slug}`, priority: 0.7, ...published(blog.publishedAt) })),
   ];
 }

@@ -23,7 +23,7 @@ const ROUTES_TO_TEST = [
   { path: '/services/ugc-ads', expectedStatus: 200, contains: ['UGC', 'Editly'] },
 
   // Conversion & Interactive Tools
-  { path: '/calculator', expectedStatus: 200, contains: ['Calculator', 'Savings'] },
+  { path: '/calculator', expectedStatus: 200, contains: ['Calculator', 'Your estimate'] },
   { path: '/booking', expectedStatus: 200, contains: ['Book', 'Call'] },
   { path: '/book-a-call', expectedStatus: 200, contains: ['Book', 'Call'] },
   { path: '/founder-call', expectedStatus: 200, contains: ['walid', 'strategy'] },
@@ -32,7 +32,7 @@ const ROUTES_TO_TEST = [
   { path: '/case-studies', expectedStatus: 200, contains: ['Case Studies', 'Editly'] },
   { path: '/brand-assets', expectedStatus: 200, contains: ['Brand', 'Assets'] },
   { path: '/article', expectedStatus: 200, contains: ['Article', 'Editly'] },
-  { path: '/blogs', expectedStatus: 200, contains: ['Insights', 'Editly'] },
+  { path: '/blogs', expectedStatus: 200, contains: ['Blog', 'Editly'] },
 
   // SEO & Metadata Assets
   { path: '/robots.txt', expectedStatus: 200, contains: ['user-agent', 'sitemap.xml'] },

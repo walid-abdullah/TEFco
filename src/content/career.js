@@ -4,36 +4,38 @@ export const careerDefaults = {
     "description": "Join The Editly Foundry Co. as a video editor or motion designer. See our open roles and apply online."
   },
   "hero": {
-    "eyebrow": "Careers at The Editly Foundry Co.",
-    "title": "Build the Future of",
-    "accent": "Attention & Media",
-    "text": "We're scaling our creative studio with the top 1% video editors, motion designers, and strategists. Join a world-class production pod and work with global creators and venture-backed brands."
+    "eyebrow": "Careers",
+    "title": "Edit for brands",
+    "accent": "people actually watch.",
+    "text": "We are a remote team of editors and designers working with founders, creators and brands in the US, UK and Europe. If you care about pacing, sound and clean craft, we would like to see your work."
   },
   "perks": {
+    "title": "How we work",
     "items": [
       {
-        "title": "100% Remote Work",
-        "text": "Work from anywhere in the world with flexible creative hours."
+        "title": "Fully remote",
+        "text": "Work from anywhere, with hours that suit you. We plan around deadlines, not desks."
       },
       {
-        "title": "Competitive Compensation",
-        "text": "Top-tier base salary plus monthly performance bonuses on client milestones."
+        "title": "Paid on time",
+        "text": "A fixed monthly rate, plus bonuses when a client project goes well."
       },
       {
-        "title": "Elite Creative Pod",
-        "text": "Collaborate with top art directors and work on high-profile creator channels."
+        "title": "Real clients",
+        "text": "Work with creators and brands that publish every week, with a lead who reviews your cuts."
       },
       {
-        "title": "Asset & Plugin Stipend",
-        "text": "Access to premium motion asset libraries, Envato, Epidemic Sound, and plugins."
+        "title": "Tools covered",
+        "text": "Stock footage, music and plugin libraries are paid for by us."
       }
     ]
   },
   "roles": {
-    "eyebrow": "Join Our Creative Pods",
-    "title": "Open Positions",
-    "accent": "Available",
-    "applyLabel": "Apply for Role",
+    "eyebrow": "Open roles",
+    "title": "Find your",
+    "accent": "seat.",
+    "applyLabel": "Apply for this role",
+    "requirementsTitle": "What we look for",
     "jobs": [
       {
         "title": "Long-Form Video Editor",
@@ -101,5 +103,44 @@ export const careerDefaults = {
         ]
       }
     ]
+    },
+  "general": {
+    "title": "Don't see your role?",
+    "text": "Send us your reel anyway. We keep good portfolios on file and write when something fits.",
+    "button": "Send a general application"
+  },
+  "form": {
+    "eyebrow": "Application",
+    "intro": "It takes about five minutes. Fields marked * are required.",
+    "nameLabel": "Full name *",
+    "namePlaceholder": "First and last name",
+    "emailLabel": "Email *",
+    "emailPlaceholder": "name@email.com",
+    "phoneLabel": "WhatsApp or phone *",
+    "phonePlaceholder": "With country code, e.g. +1 or +44",
+    "locationLabel": "Where you live *",
+    "locationPlaceholder": "City, country",
+    "educationLabel": "Training *",
+    "educationPlaceholder": "Degree, course or self-taught",
+    "experienceLabel": "Years of editing experience *",
+    "experienceOptions": ["Less than 1 year", "1–2 years", "3–5 years", "More than 5 years"],
+    "toolsLabel": "Tools you use daily",
+    "tools": ["Premiere Pro", "After Effects", "DaVinci Resolve", "Final Cut Pro", "Photoshop", "Illustrator", "Blender / Cinema 4D", "Figma", "CapCut"],
+    "portfolioLabel": "Portfolio or showreel link *",
+    "portfolioPlaceholder": "Your reel, Drive folder or website",
+    "channelsLabel": "Channels or brands you have edited for",
+    "channelsPlaceholder": "Links or names, separated by commas",
+    "rateLabel": "Expected monthly rate (USD) *",
+    "ratePlaceholder": "For example, 1,200",
+    "availabilityLabel": "Availability *",
+    "availabilityOptions": ["Full-time, can start now", "Full-time, after notice period", "Part-time or project-based"],
+    "noteLabel": "Why this role?",
+    "notePlaceholder": "A few lines about your editing style and the work you are proudest of",
+    "submit": "Send application",
+    "sending": "Sending…",
+    "errorText": "Your application could not be sent. Please try again, or email your portfolio to theeditlyfoundry@gmail.com.",
+    "doneTitle": "Application received.",
+    "doneText": "Thank you. We review every portfolio and will reply by email.",
+    "doneButton": "Close"
   }
 };

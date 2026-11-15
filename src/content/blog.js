@@ -4,15 +4,18 @@ export const blogDefaults = {
     "description": "Practical guides on short-form retention, podcast repurposing, SaaS motion graphics and color grading, from the team at The Editly Foundry Co."
   },
   "hero": {
-    "eyebrow": "Video editing insights and playbooks",
-    "title": "Mastering",
-    "accent": "Content & Video ROI",
-    "text": "Data-driven video editing strategies, algorithmic retention hacks, and scaling frameworks for high-growth creators and brands."
+    "eyebrow": "Blog",
+    "title": "Notes from",
+    "accent": "the edit.",
+    "text": "Practical guides on short-form, podcasts, ads and motion graphics, written from the projects we edit every week."
   },
   "labels": {
-    "backLink": "Back to All Articles",
-    "ctaTitle": "Want Viral Retention for Your Brand?",
-    "ctaButton": "Book a 15-Min Growth Audit →"
+    "backLink": "All articles",
+    "byLabel": "By",
+    "ctaTitle": "Need an editing team?",
+    "ctaText": "Send us your footage and plans. We will tell you what we would cut, how long it takes and what it costs.",
+    "ctaButton": "Book a call",
+    "relatedTitle": "Keep reading"
   },
   "posts": [
     {
@@ -34,8 +37,7 @@ export const blogDefaults = {
         "Kinetic Sound Design & Typography: Over 60% of social media users browse videos with audio muted initially. High-impact kinetic typography is a mandatory retention anchor. We highlight action verbs in electric cyan (#38BDF8) or gold (#F59E0B) and layer tactile woosh SFX that emphasize text pops without overpowering the vocal mix.",
         "The Verdict: When retention exceeds 85% on a 30-second reel, recommendation algorithms treat your content as high-value inventory. Master the first 3 seconds, and the algorithm will distribute your message to the masses."
       ],
-      "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
-      "authorPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80"
     },
     {
       "title": "How to Repurpose 1 Podcast Episode into 15 Viral Micro-Clips",
@@ -56,8 +58,7 @@ export const blogDefaults = {
         "Phase 3 — Studio Sound Normalization: Raw room echoes ruin engagement. Every clip is mastered with multiband compression (-14 LUFS standard), AI spectral de-noising, and sub-bass warmth enhancement for intimate vocal clarity.",
         "Result — Compounding Omnichannel Visibility: One podcast recording becomes a full month worth of daily LinkedIn, Instagram, TikTok, and YouTube Shorts posts — multiplying your pipeline without requiring extra filming days."
       ],
-      "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80",
-      "authorPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80"
     },
     {
       "title": "High-Converting SaaS Demos: Engineered Motion That Sells Software",
@@ -77,8 +78,7 @@ export const blogDefaults = {
         "Benefit-Driven Narrative Callouts: Features tell, but visual outcomes sell. We pair motion graphics with animated metric badges (e.g., \"Automate 80% of Support Tickets\", \"Deploy in 2 Clicks\").",
         "Conclusion: A high-converting product demo video permanently elevates your landing page conversion rate and provides sales reps with the ultimate deal-closing asset."
       ],
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      "authorPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
     },
     {
       "title": "The Cinematic Color Grading Checklist: From Log to Luxury 4K",
@@ -98,8 +98,7 @@ export const blogDefaults = {
         "Step 3 — Filmic Split Toning & Glow Halation: The signature Editly Foundry look pairs rich royal blue-cyan shadows with soft warm golden highlights, layered with 35mm optical film grain scans and subtle edge halation.",
         "Consistency Across All Displays: By mastering with strict Rec.709 Gamma 2.4 and sRGB color tagging, our deliverables look identically vibrant on iPhone Super Retina OLED screens, MacBooks, and external studio displays."
       ],
-      "image": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
-      "authorPhoto": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      "image": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80"
     },
     {
       "title": "Why Top Creators & B2B Brands Are Ditching Freelancers for Agency Retainers",
@@ -118,8 +117,7 @@ export const blogDefaults = {
         "Key Retainer Benefits: Dedicated Senior Lead Editor and Motion Specialist trained exclusively on your brand aesthetic, guaranteed 48-hour turnaround managed via Frame.io, and unlimited revision rounds.",
         "Build Your Media Machine: Content creation should be your superpower, not your operational bottleneck. Partnering with a dedicated production pod lets you focus 100% on recording, while we handle world-class post-production."
       ],
-      "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80",
-      "authorPhoto": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=200&q=80"
+      "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80"
     }
   ]
 };

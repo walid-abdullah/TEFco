@@ -40,7 +40,7 @@ export const contentDocs = {
   })])),
   pageWork: page("Work", workDefaults),
   pagePricing: page("Pricing page", pricingPageDefaults, { servicePages: "Price section on service pages" }),
-  pageCalculator: page("Calculator", calculatorDefaults, { prices: "Prices the calculator uses" }),
+  pageCalculator: page("Calculator", calculatorDefaults, { services: "Services and wording (prices come from the Prices document)" }),
   pageWorkflow: page("Workflow", workflowDefaults, { keys: "Big words behind the five keys", steps: "The five steps (keys and list)", video: "Explainer video (shows when a video link is added)" }),
   pageAbout: page("About", aboutDefaults),
   pageContact: page("Contact", contactDefaults),

@@ -4,17 +4,22 @@ export const caseStudiesDefaults = {
     "description": "Real video editing results: 4.8M organic views for a SaaS founder, 45 clips from one podcast and a 3.8x ROAS ad campaign. See how each was done."
   },
   "hero": {
-    "eyebrow": "Video editing case studies",
-    "title": "Raw Footage In.",
-    "accent": "Viral Impact Out.",
-    "text": "Explore how our dedicated post-production pods engineer viral hooks, elevate retention curves, and scale revenue for top brands."
+    "eyebrow": "Case studies",
+    "title": "Real projects,",
+    "accent": "start to finish.",
+    "text": "What each client came to us with, what we changed in the edit, and what happened once the videos went live."
   },
   "labels": {
-    "readButton": "Read Full Breakdown",
-    "bookButton": "Book intro Call",
-    "storyEyebrow": "Video editing case study",
+    "readButton": "Read the story",
+    "storyEyebrow": "Case study",
+    "clientLabel": "Client",
+    "serviceLabel": "Service",
     "deliveredTitle": "What we delivered",
     "turnaroundTitle": "Turnaround",
+    "resultsTitle": "Results",
+    "nextLabel": "Next case study",
+    "ctaTitle": "Have footage that should be doing more?",
+    "ctaText": "Tell us what you publish and where it stalls. We will show you what we would change.",
     "storyBook": "Book a call",
     "storyAll": "All case studies"
   },
