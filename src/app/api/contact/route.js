@@ -72,7 +72,7 @@ export async function POST(request) {
           `${actualCalendlyUrl}\n\n` +
           `We look forward to working with you.\n\n` +
           `_The Editly Foundry Co. Production Desk_\n` +
-          `📍 United States • Dubai • Dhaka`;
+          `📍 Serving the US, UK & Europe`;
 
         await sendWhatsAppText(formattedPhone, clientWhatsAppMsg);
       }
@@ -224,7 +224,7 @@ export async function POST(request) {
 
                 <!-- Footer -->
                 <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 18px; text-align: center; font-size: 12px; color: #94a3b8;">
-                  &copy; 2026 The Editly Foundry Co. &bull; United States &bull; Dubai &bull; Dhaka
+                  &copy; 2026 The Editly Foundry Co. &bull; Serving the US, UK &amp; Europe
                 </div>
 
               </div>

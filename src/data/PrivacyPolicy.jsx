@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
       <p>We do not keep a separate log of chat conversations, but anything sent to us by email or WhatsApp stays there under the periods above.</p>
 
       <h2>International transfers</h2>
-      <p>We and our service providers work from several countries, including the United States and Bangladesh, which may not have the same data protection laws as yours. When we move personal information out of the UK or EU, we rely on a lawful transfer method, such as an adequacy decision or the standard contractual clauses that our providers offer.</p>
+      <p>We and our service providers work from several countries, including countries outside the UK and EU, which may not have the same data protection laws as yours. When we move personal information out of the UK or EU, we rely on a lawful transfer method, such as an adequacy decision or the standard contractual clauses that our providers offer.</p>
 
       <h2>Security</h2>
       <p>We use encrypted connections, limit who can reach your information and choose established service providers. No system is completely secure, so please contact us straight away if you think something has gone wrong.</p>

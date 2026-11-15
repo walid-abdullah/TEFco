@@ -293,11 +293,11 @@ export default function CareerClient({ content }) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                     <div>
                       <label style={{ display: 'block', fontWeight: '700', fontSize: '0.85rem', marginBottom: '6px' }}>WhatsApp / Phone Number *</label>
-                      <input type="tel" name="phone" required placeholder="+880 1886 000 000" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
+                      <input type="tel" name="phone" required placeholder="+1 555 000 0000" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
                     </div>
                     <div>
                       <label style={{ display: 'block', fontWeight: '700', fontSize: '0.85rem', marginBottom: '6px' }}>Your Location (City, Country) *</label>
-                      <input type="text" name="location" required placeholder="Dhaka, Bangladesh / Remote" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
+                      <input type="text" name="location" required placeholder="City, Country / Remote" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
                     </div>
                   </div>
 
@@ -362,7 +362,7 @@ export default function CareerClient({ content }) {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                     <div>
                       <label style={{ display: 'block', fontWeight: '700', fontSize: '0.85rem', marginBottom: '6px' }}>Expected Monthly Salary / Rate *</label>
-                      <input type="text" name="salaryExpectation" required placeholder="e.g. $1,200/mo or 75,000 BDT/mo" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
+                      <input type="text" name="salaryExpectation" required placeholder="e.g. $1,200/mo" style={{ width: '100%', padding: '12px 16px', borderRadius: '10px', background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)', outline: 'none' }} />
                     </div>
                     <div>
                       <label style={{ display: 'block', fontWeight: '700', fontSize: '0.85rem', marginBottom: '6px' }}>Availability *</label>

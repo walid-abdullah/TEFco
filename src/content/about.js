@@ -162,24 +162,24 @@ export const aboutDefaults = {
     ]
   },
   "locations": {
-    "eyebrow": "Where we work",
-    "title": "Local attention.",
-    "accent": "Global reach.",
+    "eyebrow": "Who we work with",
+    "title": "Remote-first.",
+    "accent": "Built for US and European teams.",
     "places": [
       {
-        "country": "Bangladesh",
-        "city": "Dhaka",
-        "text": "Production, editing, and finishing"
+        "country": "North America",
+        "city": "United States",
+        "text": "Founders, creators and SaaS teams"
       },
       {
-        "country": "United Arab Emirates",
-        "city": "Dubai",
-        "text": "Strategy and client partnerships"
+        "country": "UK",
+        "city": "United Kingdom",
+        "text": "Brands, agencies and creators"
       },
       {
-        "country": "United States",
-        "city": "New York",
-        "text": "Growth and media relationships"
+        "country": "EU",
+        "city": "Europe",
+        "text": "Growth teams and founder-led brands"
       }
     ]
   },
@@ -198,7 +198,7 @@ export const aboutDefaults = {
       },
       {
         "question": "Where is The Editly Foundry based?",
-        "answer": "We work remote-first across Dhaka, Dubai, New York, and wherever our clients are building."
+        "answer": "We are a remote-first studio working with clients across the United States, the UK and Europe."
       }
     ]
   }

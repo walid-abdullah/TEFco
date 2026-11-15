@@ -167,7 +167,7 @@ async function runIntegrationTests() {
       fullName: 'Alex Vance',
       email: 'alex@example.com',
       phone: '+8801712345678',
-      location: 'Dhaka / Remote',
+      location: 'Remote',
       tools: ['Premiere Pro', 'After Effects', 'Blender'],
       portfolioUrl: 'https://vimeo.com/showreel-test',
       experienceYears: '4+ Years',

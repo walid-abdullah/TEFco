@@ -19,7 +19,7 @@
 ## 1. Executive Summary & Problem Domain
 
 ### 1.1 Business Context
-**The Editly Foundry Co.** is a multi-national video post-production infrastructure firm operating across the **United States, Dubai, and Dhaka**. The platform bridges the gap between high-velocity creative asset generation and programmatic client conversion. 
+**The Editly Foundry Co.** is a multi-national video post-production infrastructure firm serving clients across the **United States, the UK and Europe**. The platform bridges the gap between high-velocity creative asset generation and programmatic client conversion. 
 
 ### 1.2 The Industry Bottleneck
 Traditional creative agencies suffer from three systemic failures:

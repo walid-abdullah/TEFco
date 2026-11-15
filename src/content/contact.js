@@ -17,19 +17,19 @@ export const contactDefaults = {
     "messengerLabel": "Messenger",
     "messengerName": "editly.foundry",
     "messengerUrl": "https://m.me/editly.foundry",
-    "locationsLabel": "Where we work",
+    "locationsLabel": "Who we work with",
     "locations": [
       {
-        "city": "Dhaka",
-        "note": "Production studio"
+        "city": "United States",
+        "note": "Founders, creators and SaaS teams"
       },
       {
-        "city": "Dubai",
-        "note": "Client partnerships"
+        "city": "United Kingdom",
+        "note": "Brands, agencies and creators"
       },
       {
-        "city": "New York",
-        "note": "US clients"
+        "city": "Europe",
+        "note": "Teams across the EU"
       }
     ],
     "followLabel": "Follow the studio"
