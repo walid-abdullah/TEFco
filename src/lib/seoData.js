@@ -51,7 +51,9 @@ export const ORGANIZATION = {
   },
   founder: {
     name: 'Walid Abdullah',
-    url: 'https://www.linkedin.com/in/walid-abdullah/'
+    url: 'https://www.walidabdullah.me/',
+    jobTitle: 'Founder',
+    sameAs: ['https://www.walidabdullah.me/', 'https://www.linkedin.com/in/walid-abdullah/', 'https://github.com/walid-abdullah']
   },
   sameAs: [
     'https://www.linkedin.com/company/theeditly-foundry/',

@@ -62,7 +62,13 @@ export default async function RootLayout({ children }) {
       addressCountry: 'US'
     },
     areaServed: ORGANIZATION.areaServed,
-    founder: { '@type': 'Person', name: ORGANIZATION.founder.name, sameAs: ORGANIZATION.founder.url },
+    founder: {
+      '@type': 'Person',
+      name: ORGANIZATION.founder.name,
+      url: ORGANIZATION.founder.url,
+      jobTitle: ORGANIZATION.founder.jobTitle,
+      sameAs: ORGANIZATION.founder.sameAs
+    },
     sameAs: ORGANIZATION.sameAs
   };
 

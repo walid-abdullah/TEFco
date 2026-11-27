@@ -105,6 +105,7 @@ export default function AboutClient({ content, founderVideoUrl }) {
             <span>{founder.role}</span>
           </div>
           <div className="sg-cn-socials is-dark">
+            <a href="https://www.walidabdullah.me/" target="_blank" rel="noopener">walidabdullah.me</a>
             <a href="https://www.linkedin.com/in/walid-abdullah/" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://www.instagram.com/theeditly_foundry/" target="_blank" rel="noreferrer">Instagram</a>
           </div>
