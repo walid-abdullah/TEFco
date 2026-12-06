@@ -39,7 +39,6 @@ export const ORGANIZATION = {
   name: 'The Editly Foundry Co.',
   url: SITE_URL,
   logo: `${SITE_URL}/Logo/the-editly-foundry-co-horizontal-color-on-white.svg`,
-  phone: '+8801886755888',
   email: 'theeditlyfoundry@gmail.com',
   areaServed: ['North America', 'United Kingdom', 'Europe', 'South America'],
   address: {

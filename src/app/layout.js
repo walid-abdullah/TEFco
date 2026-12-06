@@ -52,7 +52,6 @@ export default async function RootLayout({ children }) {
     url: ORGANIZATION.url,
     logo: ORGANIZATION.logo,
     email: site.contact.email,
-    telephone: `+${site.contact.whatsappNumber}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: ORGANIZATION.address.street,

@@ -25,13 +25,14 @@ function Socials({ contact }) {
     { href: contact.facebookUrl, label: 'Facebook', icon: 'fa-brands fa-facebook-f' },
     { href: contact.instagramUrl, label: 'Instagram', icon: 'fa-brands fa-instagram' },
     { href: contact.linkedinUrl, label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+    { href: contact.linkedinCompanyUrl, label: 'The Editly Foundry Co. on LinkedIn', icon: 'fa-brands fa-linkedin-in', rel: 'noopener' },
     { href: contact.youtubeUrl, label: 'YouTube', icon: 'fa-brands fa-youtube' },
     { href: `https://wa.me/${contact.whatsappNumber}`, label: 'WhatsApp', icon: 'fa-brands fa-whatsapp' },
   ];
   return (
     <div className="sg-footer-socials">
       {socials.filter((social) => social.href).map((social) => (
-        <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+        <a key={social.label} href={social.href} target="_blank" rel={social.rel || 'noopener noreferrer'} aria-label={social.label}>
           <i className={social.icon} aria-hidden="true" />
         </a>
       ))}

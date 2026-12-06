@@ -11,6 +11,7 @@ export const siteDefaults = {
     facebookUrl: "https://www.facebook.com/editly.foundry/",
     instagramUrl: "https://www.instagram.com/theeditly_foundry/",
     linkedinUrl: "https://www.linkedin.com/in/walid-abdullah/",
+    linkedinCompanyUrl: "https://www.linkedin.com/company/theeditly-foundry/",
     youtubeUrl: "https://www.youtube.com/@TheEditlyFoundryCo",
   },
   menu: {
@@ -117,6 +118,8 @@ export const siteSections = {
   "logos.shareImage": "Picture shown when a link is shared",
   contact: "Email, WhatsApp & social links",
   "contact.whatsappNumber": "WhatsApp number, digits only with country code",
+  "contact.linkedinUrl": "Founder's personal LinkedIn",
+  "contact.linkedinCompanyUrl": "Company LinkedIn page",
   menu: "Top menu",
   bottomBar: "Floating bar at the bottom",
   footer: "Footer",
