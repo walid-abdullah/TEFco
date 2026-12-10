@@ -43,7 +43,7 @@ export const contentDocs = {
   pageCalculator: page("Calculator", calculatorDefaults, { services: "Services and wording (prices come from the Prices document)" }),
   pageWorkflow: page("Workflow", workflowDefaults, { keys: "Big words behind the five keys", steps: "The five steps (keys and list)", video: "Explainer video (shows when a video link is added)" }),
   pageAbout: page("About", aboutDefaults),
-  pageContact: page("Contact", contactDefaults),
+  pageContact: page("Contact", contactDefaults, { "hero.studioLine": "Line under the text: where the studio is", "direct.whatsappText": "WhatsApp link text (the number itself is in Site settings, and is never shown)" }),
   pageBookCall: page("Book a call", bookCallDefaults),
   pageCareer: page("Careers", careerDefaults),
   pageCompare: page("Agency vs freelancer", compareDefaults),

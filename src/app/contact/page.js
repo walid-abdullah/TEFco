@@ -1,6 +1,7 @@
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import DesignMonksContact from "@/components/DesignMonksContact";
 import { contentMeta, getContent } from "@/lib/content";
+import { whatsappUrl } from "@/lib/whatsappUrl";
 
 export function generateMetadata() {
   return contentMeta("pageContact", "/contact");
@@ -11,7 +12,7 @@ export default async function ContactPage() {
   const { contact } = site;
   const channels = [
     { label: direct.emailLabel, value: contact.email, href: `mailto:${contact.email}`, icon: "fa-solid fa-envelope" },
-    { label: direct.whatsappLabel, value: direct.whatsappDisplay, href: `https://wa.me/${contact.whatsappNumber}`, icon: "fa-brands fa-whatsapp" },
+    { label: direct.whatsappLabel, value: direct.whatsappText, href: whatsappUrl(contact.whatsappNumber), icon: "fa-brands fa-whatsapp" },
     { label: direct.messengerLabel, value: direct.messengerName, href: direct.messengerUrl, icon: "fa-brands fa-facebook-messenger" },
   ];
   const socials = [
@@ -27,7 +28,10 @@ export default async function ContactPage() {
           <span className="section-subtitle">{hero.eyebrow}</span>
           <h1>{hero.title} <span className="combination-font">{hero.accent}</span></h1>
           <div className="sg-phero-foot">
-            <p>{hero.text}</p>
+            <div>
+              <p>{hero.text}</p>
+              <p>{hero.studioLine}</p>
+            </div>
           </div>
         </div>
       </section>

@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useWhatsAppUrl } from '@/context/SiteContext';
 
 export default function PricingCalculator() {
+  const whatsappHref = useWhatsAppUrl();
   const [videoCount, setVideoCount] = useState(16);
   const [selectedFormats, setSelectedFormats] = useState(['short-form', 'podcasts']);
   const [turnaround, setTurnaround] = useState('standard'); // 'standard' (48h) or 'express' (24h)
@@ -298,7 +300,7 @@ export default function PricingCalculator() {
               </Link>
               
               <a 
-                href="https://wa.me/8801886755888" 
+                href={whatsappHref} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="btn btn-outline"

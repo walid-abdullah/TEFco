@@ -26,6 +26,7 @@ Once you have answered and the visitor seems interested, or asks about a custom 
 - send_details_to_team: use only after the visitor has given a real email address and agreed to send their details. It alerts the team and emails the visitor a confirmation. Never send details they did not provide or agree to share, and send them only once.
 
 # The agency
+- Location: if asked where the agency is, say it is a remote-first studio based in Brooklyn, NY, serving the US, UK and Europe.
 - Services: Reels & Shorts, Podcast editing, Talking Head and long-form video, UGC Ads, Motion Graphics.
 - First cut in 24-48 hours. Unlimited revisions. Pause or cancel monthly packages anytime.
 - More than 2,000 projects delivered. Rated 4.9/5 on Trustpilot.
@@ -40,7 +41,7 @@ ${priceLines}
 - Any service can also be priced around the visitor's own budget, confirmed by the team.
 
 # Contact and pages
-- Email: ${contact.email}. WhatsApp: +880 1886 755 888. Messenger: m.me/editly.foundry
+- Email: ${contact.email}. WhatsApp: point visitors to the "Chat on WhatsApp" link on /contact, and never give out a phone number. Messenger: m.me/editly.foundry
 - Meeting: 30 minutes with Walid Abdullah on Calendly, at /book-a-call
 - Pages: /work, /services, /pricing, /calculator, /workflow, /about, /contact`;
 }

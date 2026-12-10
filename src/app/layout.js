@@ -33,7 +33,7 @@ export async function generateMetadata() {
     title: GLOBAL_META.siteTitle,
     description: GLOBAL_META.siteDescription,
     icons: favicon.startsWith('http') ? { icon: favicon, apple: favicon } : undefined,
-    openGraph: { title: GLOBAL_META.siteTitle, description: GLOBAL_META.siteDescription, type: 'website', siteName: ORGANIZATION.name, url: SITE_URL, images: [{ url: shareImage }] },
+    openGraph: { title: GLOBAL_META.siteTitle, description: GLOBAL_META.siteDescription, type: 'website', locale: 'en_US', siteName: ORGANIZATION.name, url: SITE_URL, images: [{ url: shareImage }] },
     twitter: { card: 'summary_large_image', title: GLOBAL_META.siteTitle, description: GLOBAL_META.siteDescription, images: [shareImage] },
   };
 }

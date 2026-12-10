@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useSiteContact, useWhatsAppUrl } from "@/context/SiteContext";
 
-const WHATSAPP = "8801886755888";
-const EMAIL = "theeditlyfoundry@gmail.com";
 const MESSENGER = "editly.foundry";
 
 const buildDraft = (service) => `Hi Editly Foundry team,
@@ -26,6 +25,8 @@ export default function ServiceEnquiry({ service, content }) {
   const message = edited ? edited.text.replaceAll(edited.service, service) : buildDraft(service);
   const encoded = encodeURIComponent(message);
   const subject = encodeURIComponent(`${service} project enquiry`);
+  const { email } = useSiteContact();
+  const whatsappHref = useWhatsAppUrl(message);
 
   const copyForMessenger = async () => {
     try {
@@ -53,8 +54,8 @@ export default function ServiceEnquiry({ service, content }) {
             onChange={(event) => setEdited({ text: event.target.value, service })}
           />
           <div className="sg-enquiry-actions">
-            <a href={`https://wa.me/${WHATSAPP}?text=${encoded}`} target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-whatsapp" aria-hidden="true" />WhatsApp</a>
-            <a href={`mailto:${EMAIL}?subject=${subject}&body=${encoded}`}><i className="fa-solid fa-envelope" aria-hidden="true" />Email</a>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-whatsapp" aria-hidden="true" />WhatsApp</a>
+            <a href={`mailto:${email}?subject=${subject}&body=${encoded}`}><i className="fa-solid fa-envelope" aria-hidden="true" />Email</a>
             <a href={`https://m.me/${MESSENGER}?text=${encoded}`} target="_blank" rel="noopener noreferrer" onClick={copyForMessenger}><i className="fa-brands fa-facebook-messenger" aria-hidden="true" />Messenger</a>
             <Link href={`/book-a-call?service=${encodeURIComponent(service)}&note=${encodeURIComponent(message.slice(0, 1000))}`}><i className="fa-solid fa-calendar" aria-hidden="true" />Book a call</Link>
           </div>

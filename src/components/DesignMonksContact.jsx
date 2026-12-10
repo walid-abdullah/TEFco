@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { useSiteContact, useWhatsAppUrl } from '@/context/SiteContext';
 import BudgetPicker, { formatBudget } from './BudgetPicker';
 import { homeDefaults } from "@/content/home";
 
@@ -9,6 +10,8 @@ const STARTING_BUDGET = 500;
 
 export default function DesignMonksContact({ isModal = false, onClose = null, content = homeDefaults.contactForm }) {
   const { theme } = useTheme();
+  const contact = useSiteContact();
+  const whatsappHref = useWhatsAppUrl('Hi Walid, I just submitted a project brief on The Editly Foundry website!');
   const isLight = theme === 'light';
 
   // Engagement Type (Monthly Retainer vs One-Time Project)
@@ -97,11 +100,11 @@ export default function DesignMonksContact({ isModal = false, onClose = null, co
         setSubmitted(true);
         e.target.reset();
       } else {
-        alert("Sorry, your message could not be sent. Please try again or WhatsApp us at +880 1886 755 888.");
+        alert(`Sorry, your message could not be sent. Please try again, email us at ${contact.email}, or chat with us on WhatsApp.`);
       }
     } catch (err) {
       console.error(err);
-      alert("Sorry, your message could not be sent. Please try again or WhatsApp us at +880 1886 755 888.");
+      alert(`Sorry, your message could not be sent. Please try again, email us at ${contact.email}, or chat with us on WhatsApp.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -182,7 +185,7 @@ export default function DesignMonksContact({ isModal = false, onClose = null, co
           {/* Direct 1-Click WhatsApp Instant Chat Button */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
             <a
-              href="https://wa.me/8801886755888?text=Hi%20Walid,%20I%20just%20submitted%20a%20project%20brief%20on%20The%20Editly%20Foundry%20website!"
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"

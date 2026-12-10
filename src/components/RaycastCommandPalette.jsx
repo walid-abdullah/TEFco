@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import { useWhatsAppUrl } from '@/context/SiteContext';
 
 export default function RaycastCommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +10,7 @@ export default function RaycastCommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
   const inputRef = useRef(null);
+  const whatsappHref = useWhatsAppUrl();
 
   const actions = [
     { id: 'act-1', category: 'Navigation', title: 'Work', shortcut: 'W', href: '/work', desc: 'Browse selected portfolio work' },
@@ -20,7 +22,7 @@ export default function RaycastCommandPalette() {
     { id: 'act-7', category: 'Workflow', title: 'Studio Production Pipeline & SLA', shortcut: 'F', href: '/workflow', desc: 'Frame.io review sync, Slack connect & 48h turnaround' },
     { id: 'act-8', category: 'Retainers', title: 'Transparent Retainer Vault & Pricing', shortcut: 'P', href: '/pricing', desc: 'Starter ($999), Growth ($1,499), Scale ($2,499)' },
     { id: 'act-9', category: 'Direct Action', title: 'Book 15-Min Strategy Audit with Walid', shortcut: 'B', href: '/book-a-call', desc: 'Audit current retention & lock in monthly retainer' },
-    { id: 'act-10', category: 'Direct Action', title: 'WhatsApp Creative Director Directly', shortcut: 'C', href: 'https://wa.me/8801886755888', external: true, desc: 'Direct instant chat: +880 1886 755 888' },
+    { id: 'act-10', category: 'Direct Action', title: 'WhatsApp Creative Director Directly', shortcut: 'C', href: whatsappHref, external: true, desc: 'Chat on WhatsApp' },
   ];
 
   // Listen for ⌘K / Ctrl+K and custom event

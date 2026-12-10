@@ -1,9 +1,11 @@
 "use client";
 import React, { useState } from 'react';
 import { useExperiment } from '@/lib/experiments';
+import { useWhatsAppUrl } from '@/context/SiteContext';
 
 export default function ContactSection() {
   const [activeTab, setActiveTab] = useState('book'); // 'book' or 'message'
+  const whatsappHref = useWhatsAppUrl();
   const [showNotification, setShowNotification] = useState(false);
   const contactVariant = useExperiment('contact_section_copy_variant', ['control', 'growth_focus', 'trust_focus'], 'control');
   const contactCopy = {
@@ -128,7 +130,7 @@ export default function ContactSection() {
               <div style={{ fontSize: '2rem', color: '#25D366', width: '40px', textAlign: 'center' }}><i className="fa-brands fa-whatsapp"></i></div>
               <div>
                 <h4 style={{ fontSize: '1.1rem', marginBottom: '4px' }}>WhatsApp</h4>
-                <a href="https://wa.me/8801886755888" target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.95rem', transition: 'color 0.3s' }} onMouseOver={e => e.target.style.color='var(--accent-blue)'} onMouseOut={e => e.target.style.color='var(--text-secondary)'}>+880 1886 755 888</a>
+                <a href={whatsappHref} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.95rem', transition: 'color 0.3s' }} onMouseOver={e => e.target.style.color='var(--accent-blue)'} onMouseOut={e => e.target.style.color='var(--text-secondary)'}>Chat on WhatsApp</a>
               </div>
             </div>
 
@@ -271,11 +273,8 @@ export default function ContactSection() {
           <h3 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Our Location</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>
             <i className="fa-solid fa-location-dot" style={{ color: 'var(--accent-blue)', marginRight: '10px' }}></i>
-            Priyanka City, Road- 03, House- 23, Floor- 4th, Sector- 12, Uttara- 1230
+            Remote-first studio · Brooklyn, NY · Working with teams in the US, UK &amp; Europe
           </p>
-        </div>
-        <div className="location-map" style={{ borderRadius: '15px', overflow: 'hidden', height: '350px', width: '100%', maxWidth: '800px', margin: '0 auto' }}>
-          <iframe className="adaptive-map" src="https://maps.google.com/maps?q=23.86813,90.38110&z=15&output=embed" width="100%" height="100%" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Google Map" />
         </div>
       </div>
 

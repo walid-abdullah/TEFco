@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useSiteContact } from "@/context/SiteContext";
 
 const STORAGE_KEY = "editly-chat";
 const WELCOME = "Hi! Ask me anything about our editing, prices or process, in English or Español.";
-const FALLBACK = "I can't answer right now. Please reach us on WhatsApp at +880 1886 755 888 or at theeditlyfoundry@gmail.com.";
 const SUGGESTIONS = ["What are your prices?", "How long does an edit take?", "Quiero reservar una reunión"];
 
 export default function ChatWidget() {
+  const { email } = useSiteContact();
+  const fallback = `I can't answer right now. Please email us at ${email}, or chat with us on WhatsApp.`;
   const [isOpen, setIsOpen] = useState(false);
   const [turns, setTurns] = useState([]);
   const [draft, setDraft] = useState("");
@@ -74,7 +76,7 @@ export default function ChatWidget() {
     } catch {
       // The finally block shows contact details whenever no answer arrived.
     } finally {
-      updateReply((reply) => ({ ...reply, content: reply.content || FALLBACK }));
+      updateReply((reply) => ({ ...reply, content: reply.content || fallback }));
       setIsBusy(false);
     }
   };

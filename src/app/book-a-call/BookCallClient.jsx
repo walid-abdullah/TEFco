@@ -6,6 +6,7 @@ import BudgetPicker from '@/components/BudgetPicker';
 import CalendlyEmbed from '@/components/CalendlyEmbed';
 import LogoMarquee from '@/components/LogoMarquee';
 import { useClientLogos } from '@/lib/useClientLogos';
+import { useSiteContact } from '@/context/SiteContext';
 
 // Also shown before the browser reads the address, so search engines see the heading and copy.
 function BookIntro({ scope, hero, children }) {
@@ -37,6 +38,7 @@ function BookACallPageContent({ content }) {
     rawBudget && `Budget: ${rawBudget}`,
   ].filter(Boolean).join('. ');
 
+  const contact = useSiteContact();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showBriefForm, setShowBriefForm] = useState(false);
@@ -110,7 +112,7 @@ function BookACallPageContent({ content }) {
       setSubmitted(true);
     } catch (error) {
       console.error(error);
-      alert("Sorry, your message could not be sent. Please try again or WhatsApp us at +880 1886 755 888.");
+      alert(`Sorry, your message could not be sent. Please try again, email us at ${contact.email}, or chat with us on WhatsApp.`);
     } finally {
       setIsSubmitting(false);
     }

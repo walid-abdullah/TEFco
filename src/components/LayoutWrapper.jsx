@@ -11,6 +11,7 @@ import GlobalGSAPTransition from "./GlobalGSAPTransition";
 import SmoothScrollProvider from "./SmoothScrollProvider";
 import SignalMotion from "./SignalMotion";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { SiteProvider } from "@/context/SiteContext";
 
 export default function LayoutWrapper({ children, site }) {
   const pathname = usePathname();
@@ -21,21 +22,23 @@ export default function LayoutWrapper({ children, site }) {
   }
 
   return (
-    <ThemeProvider>
-      <SmoothScrollProvider>
-        <PageBreadcrumbs />
-        <div className="sg-site" style={{ position: 'relative', minHeight: '100vh', width: '100%', overflowX: 'clip' }}>
-          <GlobalGSAPTransition />
-          <SignalMotion />
-          <Navbar site={site} />
-          <main style={{ position: 'relative', zIndex: 1 }}>{children}</main>
-          <Footer site={site} />
-          <RaycastCommandPalette />
-          <FloatingDock content={site.bottomBar} />
-          <ChatWidget />
-          <VideoModal />
-        </div>
-      </SmoothScrollProvider>
-    </ThemeProvider>
+    <SiteProvider value={site}>
+      <ThemeProvider>
+        <SmoothScrollProvider>
+          <PageBreadcrumbs />
+          <div className="sg-site" style={{ position: 'relative', minHeight: '100vh', width: '100%', overflowX: 'clip' }}>
+            <GlobalGSAPTransition />
+            <SignalMotion />
+            <Navbar site={site} />
+            <main style={{ position: 'relative', zIndex: 1 }}>{children}</main>
+            <Footer site={site} />
+            <RaycastCommandPalette />
+            <FloatingDock content={site.bottomBar} />
+            <ChatWidget />
+            <VideoModal />
+          </div>
+        </SmoothScrollProvider>
+      </ThemeProvider>
+    </SiteProvider>
   );
 }

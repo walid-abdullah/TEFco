@@ -7,13 +7,14 @@ export const contactDefaults = {
     "eyebrow": "Contact",
     "title": "Let's start",
     "accent": "your project.",
-    "text": "Send the project brief, message us directly or book a call. Choose whatever is easiest for you."
+    "text": "Send the project brief, message us directly or book a call. Choose whatever is easiest for you.",
+    "studioLine": "Remote-first studio · Brooklyn, NY · Working with teams in the US, UK & Europe"
   },
   "direct": {
     "title": "Talk to us directly.",
     "emailLabel": "Email",
     "whatsappLabel": "WhatsApp",
-    "whatsappDisplay": "+880 1886 755 888",
+    "whatsappText": "Chat on WhatsApp",
     "messengerLabel": "Messenger",
     "messengerName": "editly.foundry",
     "messengerUrl": "https://m.me/editly.foundry",

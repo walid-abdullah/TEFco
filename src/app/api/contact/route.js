@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server';
 import { clip, escapeFields, escapeHtml, isEmail, isRateLimited, safeUrl } from '@/lib/requestSafety';
 import { sendWhatsAppTemplate, sendWhatsAppText } from '@/lib/whatsapp';
 import { SITE_URL } from '@/lib/site';
+import { getContent } from '@/lib/content';
+import { whatsappUrl } from '@/lib/whatsappUrl';
 
 export async function POST(request) {
   try {
@@ -27,6 +29,8 @@ export async function POST(request) {
     // Everything placed into email HTML uses the escaped copy; plain-text channels use raw.
     const data = escapeFields(raw);
     const delivered = { whatsapp: false, email: false };
+    const site = await getContent('siteContent');
+    const studioWhatsApp = whatsappUrl(site.contact.whatsappNumber);
 
     // Check if credentials exist
     if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
@@ -61,13 +65,12 @@ export async function POST(request) {
       // B. Send Client Instant Confirmation Message
       if (formattedPhone) {
         const actualCalendlyUrl = process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/w-abdullah5588/30min';
-        const walidDirectWhatsApp = 'https://wa.me/8801886755888';
 
         const clientWhatsAppMsg = `Hi ${rawName},\n\n` +
           `Thank you for submitting your project brief with *The Editly Foundry Co.* We have successfully logged your inquiry regarding *"${raw.service || raw.needs || 'Video Post-Production'}"*.\n\n` +
           `Our Executive Producer *Walid Abdullah* is currently reviewing your content and requirements.\n\n` +
           `1. Direct WhatsApp Chat with Walid:\n` +
-          `${walidDirectWhatsApp}\n\n` +
+          `${studioWhatsApp}\n\n` +
           `2. Or Book a 15-Min Video Strategy Call:\n` +
           `${actualCalendlyUrl}\n\n` +
           `We look forward to working with you.\n\n` +
@@ -158,7 +161,7 @@ export async function POST(request) {
           to: raw.email,
           replyTo: process.env.EMAIL_USER,
           subject: `Your Project Brief with The Editly Foundry Co.`,
-          text: `Hi ${rawName},\n\nThank you for reaching out to The Editly Foundry Co. We have received your project brief.\n\nOur Executive Producer Walid Abdullah is currently reviewing your content.\n\nTo lock in your 48-hour turnaround, you can book a quick short slot on Walid's calendar here:\n${process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/w-abdullah5588/30min'}\n\nLooking forward to speaking with you!\n\nWalid Abdullah\nFounder & CEO, The Editly Foundry Co.\nWhatsApp: +880 1886 755 888`,
+          text: `Hi ${rawName},\n\nThank you for reaching out to The Editly Foundry Co. We have received your project brief.\n\nOur Executive Producer Walid Abdullah is currently reviewing your content.\n\nTo lock in your 48-hour turnaround, you can book a quick short slot on Walid's calendar here:\n${process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/w-abdullah5588/30min'}\n\nLooking forward to speaking with you!\n\nWalid Abdullah\nFounder & CEO, The Editly Foundry Co.\nChat on WhatsApp: ${studioWhatsApp}`,
           html: `
             <!DOCTYPE html>
             <html>
@@ -198,9 +201,9 @@ export async function POST(request) {
                     
                     <!-- Sleek WhatsApp Sub-Link / Button -->
                     <div style="margin-top: 14px;">
-                      <a href="https://wa.me/8801886755888" 
+                      <a href="${studioWhatsApp}" 
                          style="display: inline-block; padding: 7px 18px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 20px;">
-                        <span style="font-size: 14px; margin-right: 4px;">💬</span> Chat Directly on WhatsApp &rarr;
+                        <span style="font-size: 14px; margin-right: 4px;">💬</span> Chat on WhatsApp &rarr;
                       </a>
                     </div>
                   </div>
@@ -218,7 +221,7 @@ export async function POST(request) {
                   </div>
 
                   <p style="font-size: 14px; line-height: 1.6; color: #64748b; margin-bottom: 0;">
-                    Need urgent assistance? Feel free to reply directly to this email or reach Walid on WhatsApp at <strong>+880 1886 755 888</strong>.
+                    Need urgent assistance? Feel free to reply directly to this email or <a href="${studioWhatsApp}" style="color: #059669; font-weight: 600;">chat on WhatsApp</a>.
                   </p>
                 </div>
 
